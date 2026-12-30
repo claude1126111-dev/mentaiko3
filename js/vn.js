@@ -64,6 +64,18 @@ function placeOf(who, slot, on) {
   return on.length < 2 ? '50%' : slot ? '70%' : '30%';
 }
 
+// 身高（公分）與立繪放大倍率。倍率用來讓各張圖的頭部大小相稱（原圖取景不一）
+const BODY = {
+  玲玲: [168, 1], 語柔: [162, 0.99], 怡亘: [168, 1],
+  Orm: [172, 1.04], 田阿國: [178, 1.13], 惡婆婆亘: [168, 1.03],
+};
+// 168 公分的頭頂在畫面下緣往上 71.5cqh，每差 1 公分高低差 0.6cqh
+function sizeSlot(el, who) {
+  const [cm, scale] = BODY[who] || [168, 1];
+  el.style.setProperty('--s', scale);
+  el.style.setProperty('--head', `${71.5 + (cm - 168) * 0.6}cqh`);
+}
+
 function renderStage(speaker) {
   const root = $('#sprites');
   const on = S.stage.filter(Boolean);
@@ -77,6 +89,7 @@ function renderStage(speaker) {
       el = document.createElement('div');
       el.className = 'slot';
       el.dataset.who = o.who;
+      sizeSlot(el, o.who);
       el.innerHTML = '<div class="inner"></div>';
       root.appendChild(el);
       el.style.left = placeOf(o.who, slot, on);

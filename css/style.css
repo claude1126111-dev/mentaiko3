@@ -103,13 +103,14 @@ img { -webkit-user-drag: none; }
 #speedlines.on { animation: lines .45s linear; }
 @keyframes lines { 0% { opacity: 0; background-position: 0 0; } 30%, 70% { opacity: 1; } 100% { opacity: 0; background-position: 0 60px; } }
 
-.slot { position: absolute; bottom: 25.5cqh; height: 46cqh; aspect-ratio: 332 / 436; left: 50%; translate: -50% 0; transition: left .35s, opacity .2s; opacity: 0; pointer-events: none; }
+/* --head 是頭頂高度、--s 是倍率（由 vn.js 依身高設定）；底部切口藏在對話框後面 */
+.slot { --s: 1; --head: 71.5cqh; position: absolute; bottom: calc(var(--head) - 46cqh * var(--s)); height: calc(46cqh * var(--s)); aspect-ratio: 332 / 436; left: 50%; translate: -50% 0; transition: left .35s, opacity .2s; opacity: 0; pointer-events: none; }
 .slot.show { opacity: 1; }
 .slot.speaking { z-index: 2; }
 .slot .inner { position: absolute; inset: 0; transform-origin: 50% 100%; transition: transform .2s, filter .2s; }
 .slot.dim .inner { filter: brightness(.6); }
 .slot.speaking .inner { transform: scale(1.03); }
-.slot img { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; transition: opacity .15s; -webkit-mask-image: linear-gradient(to top, transparent, #000 4%); mask-image: linear-gradient(to top, transparent, #000 4%); }
+.slot img { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 100%; width: auto; max-width: none; transition: opacity .15s; -webkit-mask-image: linear-gradient(to top, transparent, #000 4%); mask-image: linear-gradient(to top, transparent, #000 4%); }
 /* 立繪只畫到腰：對話框收掉時人物要一起淡出（先走、後到），切口才不會露出來 */
 #sprites { opacity: 0; transition: opacity .1s; }
 #screen-play:has(#dialog.show) #sprites { opacity: 1; transition: opacity .15s .22s; }
