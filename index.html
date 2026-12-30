@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>明太子之戀Ⅲ：把玲玲還來！</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game">
+
+  <section id="screen-loading" class="screen active">
+    <div class="load-box">
+      <div class="load-title">明太子之戀Ⅲ</div>
+      <div class="load-bar"><i id="load-fill"></i></div>
+      <div id="load-text">讀取中…</div>
+      <ul id="load-errors"></ul>
+      <button id="load-anyway" class="btn hidden">仍然繼續</button>
+    </div>
+  </section>
+
+  <section id="screen-title" class="screen">
+    <img id="title-img" alt="明太子之戀Ⅲ：把玲玲還來！">
+    <div class="title-shade"></div>
+    <button id="tap-start" aria-label="點擊開始遊戲"></button>
+    <button id="secret" aria-hidden="true" tabindex="-1"></button>
+    <nav class="title-menu">
+      <button class="btn primary" data-act="new">開始遊戲</button>
+      <button class="btn" data-act="continue">繼續遊戲</button>
+      <button class="btn" data-act="chapters">章節選擇</button>
+      <button class="btn" data-act="gallery">CG 圖鑑</button>
+      <button class="btn" data-act="settings">設定</button>
+    </nav>
+  </section>
+
+  <section id="screen-chapters" class="screen sub">
+    <header><button class="icon-btn back" aria-label="返回">←</button><h2>章節選擇</h2></header>
+    <div id="chapter-list" class="sub-body"></div>
+  </section>
+
+  <section id="screen-gallery" class="screen sub">
+    <header><button class="icon-btn back" aria-label="返回">←</button><h2>CG 圖鑑</h2></header>
+    <div id="gallery-list" class="sub-body"></div>
+  </section>
+
+  <section id="screen-play" class="screen">
+    <div id="world">
+      <div id="bg-wrap"></div>
+      <div id="bg-tint"></div>
+      <div id="sprites"></div>
+    </div>
+    <div id="speedlines"></div>
+    <div id="vignette-blue"></div>
+    <div id="pov-tag"></div>
+
+    <div id="call">
+      <div class="phone">
+        <div class="phone-screen">
+          <img id="call-bg" alt="">
+          <img id="call-her" alt="">
+          <div class="call-self"><img id="call-me" alt=""></div>
+          <div class="call-head">📹 視訊通話　玲玲</div>
+          <div class="call-noise"></div>
+        </div>
+      </div>
+      <div id="subtitle"><b></b><span></span></div>
+    </div>
+
+    <div id="chat">
+      <div class="chat-phone">
+        <div class="chat-head">‹　<b>怡亘</b></div>
+        <div id="chat-log"></div>
+      </div>
+    </div>
+
+    <div id="black"></div>
+
+    <div id="dialog">
+      <div id="nameplate"></div>
+      <div id="text"></div>
+      <div id="next-mark">▼</div>
+    </div>
+
+    <div id="choices"></div>
+
+    <div id="hud">
+      <button id="btn-home" class="icon-btn" aria-label="回主畫面">🏠</button>
+      <div class="hud-right">
+        <div id="love">♥ <b>0</b></div>
+        <button class="icon-btn mute-btn" aria-label="靜音">🔊</button>
+        <button id="btn-menu" class="icon-btn" aria-label="選單">☰</button>
+      </div>
+    </div>
+    <div id="mode-tag"></div>
+    <div id="love-pop"></div>
+
+    <div id="bigcard"></div>
+    <div id="chapter-card"><div></div></div>
+    <div id="pov"><div></div></div>
+    <div id="cg-view"><img alt=""><span>點擊繼續</span></div>
+    <div id="ending">
+      <div class="end-title"><b>HAPPY END</b><span></span></div>
+      <div class="end-result">
+        <div id="end-score"></div>
+        <button class="btn primary" id="end-home">回主畫面</button>
+        <button class="btn" id="end-again">再玩一次</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-fight" class="screen">
+    <canvas id="fight-canvas"></canvas>
+    <div class="fight-top">
+      <button id="f-pause" class="icon-btn" aria-label="暫停">⏸</button>
+      <button id="f-home" class="icon-btn" aria-label="回主畫面">🏠</button>
+      <button class="icon-btn mute-btn" aria-label="靜音">🔊</button>
+    </div>
+    <div class="pad left">
+      <button data-key="left" aria-label="向左">◀</button>
+      <button data-key="right" aria-label="向右">▶</button>
+    </div>
+    <div class="pad right">
+      <button data-key="jump">跳</button>
+      <button data-key="kick">踢</button>
+      <button data-key="sweep">掃</button>
+      <button data-key="ult">大招</button>
+    </div>
+    <div id="fight-talk"><div class="talk-name"></div><div class="talk-text"></div></div>
+    <div id="fight-overlay"></div>
+  </section>
+
+  <div id="modal"><div class="modal-box"></div></div>
+  <div id="toast"></div>
+  <div id="asset-error"></div>
+</div>
+
+<script src="assets/manifest.js"></script>
+<script src="js/story.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/vn.js"></script>
+<script src="js/fight.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
