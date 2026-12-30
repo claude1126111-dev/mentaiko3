@@ -103,13 +103,16 @@ img { -webkit-user-drag: none; }
 #speedlines.on { animation: lines .45s linear; }
 @keyframes lines { 0% { opacity: 0; background-position: 0 0; } 30%, 70% { opacity: 1; } 100% { opacity: 0; background-position: 0 60px; } }
 
-.slot { position: absolute; bottom: 27.5cqh; height: 46cqh; aspect-ratio: 332 / 436; left: 50%; translate: -50% 0; transition: left .35s, opacity .2s; opacity: 0; pointer-events: none; }
+.slot { position: absolute; bottom: 25.5cqh; height: 46cqh; aspect-ratio: 332 / 436; left: 50%; translate: -50% 0; transition: left .35s, opacity .2s; opacity: 0; pointer-events: none; }
 .slot.show { opacity: 1; }
 .slot.speaking { z-index: 2; }
 .slot .inner { position: absolute; inset: 0; transform-origin: 50% 100%; transition: transform .2s, filter .2s; }
 .slot.dim .inner { filter: brightness(.6); }
 .slot.speaking .inner { transform: scale(1.03); }
-.slot img { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; transition: opacity .15s; }
+.slot img { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; transition: opacity .15s; -webkit-mask-image: linear-gradient(to top, transparent, #000 4%); mask-image: linear-gradient(to top, transparent, #000 4%); }
+/* 立繪只畫到腰：對話框收掉時人物要一起淡出（先走、後到），切口才不會露出來 */
+#sprites { opacity: 0; transition: opacity .1s; }
+#screen-play:has(#dialog.show) #sprites { opacity: 1; transition: opacity .15s .22s; }
 .slot.hop { animation: hop .2s ease-out; }
 @keyframes hop { 50% { transform: translateY(-12px); } }
 
@@ -133,6 +136,7 @@ img { -webkit-user-drag: none; }
 
 #choices { position: absolute; left: 7cqw; right: 7cqw; top: 26cqh; z-index: 7; display: none; flex-direction: column; gap: 16px; }
 #choices.show { display: flex; animation: rise .35s; }
+#screen-play.calling #choices { top: auto; bottom: 30cqh; }
 #choices .btn { border-radius: 20px; padding: 14px 16px; letter-spacing: 0; line-height: 1.5; font-size: 17px; border: 2px solid var(--dlg-line); background: var(--dlg); }
 #choices .btn.bubble { border-radius: 22px 22px 4px 22px; background: var(--pink); color: #fff; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
@@ -187,7 +191,7 @@ img { -webkit-user-drag: none; }
 .ch-name { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .ch-name small { font-size: 16px; font-weight: 500; opacity: .75; }
 .ch-name strong { font-size: 17px; white-space: nowrap; }
-#text, #subtitle, .talk-text, .msg, .log-line { text-wrap: pretty; }
+#text, #subtitle, .talk-text, .log-line { text-align: justify; text-justify: inter-character; }
 #choices .btn, .modal-box p { text-wrap: balance; }
 #pov { background: #000; }
 #pov div { color: #fff; font-size: 36px; font-weight: 700; letter-spacing: .4em; }
@@ -202,7 +206,8 @@ img { -webkit-user-drag: none; }
 
 #ending { position: absolute; inset: 0; z-index: 11; pointer-events: none; display: none; }
 #ending.on { display: block; }
-.end-title { position: absolute; left: 0; right: 0; top: 16cqh; text-align: center; animation: fade 1.4s; }
+.end-title { position: absolute; left: 0; right: 0; top: 7cqh; text-align: center; animation: fade 1.4s; transition: opacity .3s; }
+#screen-play:has(#chat.on) .end-title { opacity: 0; }
 .end-title b { display: block; font-size: 13cqw; color: var(--gold); -webkit-text-stroke: 6px var(--cream); paint-order: stroke fill; letter-spacing: .04em; text-shadow: 0 4px 12px rgba(0, 0, 0, .4); }
 .end-title span { display: inline-block; margin-top: 10px; padding: 4px 16px; border-radius: 999px; background: rgba(74, 59, 54, .85); color: var(--cream); font-size: 16px; font-weight: 700; }
 .end-result { position: absolute; left: 12cqw; right: 12cqw; top: 46cqh; display: none; flex-direction: column; gap: 14px; pointer-events: auto; }

@@ -3,203 +3,203 @@
 (() => {
 'use strict';
 
-const PIANO_SOFT_CHORDS = ['C', 'G/B', 'Am', 'Em/G', 'F', 'C/E', 'Dm7', 'G', 'C', 'G/B', 'Am', 'Em', 'F', 'G', 'C', 'C'];
-const PIANO_SOFT_MELODY = `
-  E5/1.5 D5/.5 C5 G4 | D5/1.5 C5/.5 B4/2 | C5 E5 A5/1.5 G5/.5 | G5/3 R |
-  A5/1.5 G5/.5 F5 E5 | G5/1.5 F5/.5 E5 C5 | D5 E5 F5 A5 | G5/3 R |
-  E5/1.5 D5/.5 C5 G4 | D5/1.5 C5/.5 B4 G4 | C5 E5 A5 B5 | C6/1.5 B5/.5 G5/2 |
-  A5 G5 F5 E5 | D5 E5 F5 D5 | C5/4 | R/3 G4`;
+const WARM_CHORDS = ['D', 'Bm7', 'Gmaj7', 'A7sus4', 'D', 'F#m7', 'Gmaj7', 'A', 'Bm', 'F#m', 'Gmaj7', 'D/F#', 'Em7', 'A7', 'D', 'D'];
+const WARM_MELODY = `
+  A4/2 F#4 A4 | B4/1.5 A4/.5 F#4/2 | G4 B4 D5/2 | E5/1.5 D5/.5 A4/2 |
+  F#5/2 E5 D5 | C#5/1.5 A4/.5 E4/2 | G4 A4 B4 D5 | C#5/3 R |
+  D5/2 F#5 E5 | C#5/2 A4/2 | B4 D5 F#5/2 | E5/1.5 D5/.5 A4/2 |
+  G4 B4 E5 D5 | C#5/2 E4/2 | D5/3 F#4 | D4/3 R`;
 
-const TITLE_CHORDS = ['F', 'Dm', 'Gm7', 'C7', 'F', 'Am', 'Bb', 'C', 'Dm', 'Am', 'Bb', 'F', 'Gm7', 'C', 'F', 'F'];
-const TITLE_MELODY = `
-  C5/.5 F5/.5 A5/.5 F5/.5 C6 A5 | D5/.5 F5/.5 A5/.5 D6/.5 C6 A5 | Bb5/.5 A5/.5 G5/.5 F5/.5 G5 D5 | E5/.5 G5/.5 Bb5 A5/.5 G5/.5 E5 |
-  F5/.5 A5/.5 C6 D6/.5 C6/.5 A5 | C6/.5 B5/.5 A5 E5 A5 | Bb5/.5 C6/.5 D6 F6/.5 D6/.5 Bb5 | C6/3 R |
-  A5/.5 F5/.5 D5 F5/.5 A5/.5 D6 | C6/.5 A5/.5 E5 A5/.5 C6/.5 E6 | D6/.5 C6/.5 Bb5 A5 G5 | A5/.5 C6/.5 F6 C6 A5 |
-  Bb5/.5 A5/.5 G5 D6 Bb5 | C6/.5 Bb5/.5 G5/.5 E5/.5 C5 E5 | F5/.5 A5/.5 C6/.5 A5/.5 F5 R | R/2 A5/.5 G5/.5 E5/.5 D5/.5`;
+const THEME_CHORDS = ['Bb', 'Gm7', 'Eb', 'F', 'Bb', 'Dm7', 'Eb', 'F7', 'Gm', 'Dm', 'Eb', 'Bb/D', 'Cm7', 'F7', 'Bb', 'Bb'];
+const THEME_MELODY = `
+  F4/.5 Bb4/.5 D5 C5/.5 Bb4/.5 F4 | G4/.5 Bb4/.5 D5/1.5 R/1.5 | Eb5 D5/.5 C5/.5 Bb4 G4 | A4/.5 C5/.5 F5/2 R |
+  F4/.5 Bb4/.5 D5 F5/.5 D5/.5 Bb4 | A4 C5/.5 D5/.5 F5/2 | G5/.5 F5/.5 Eb5 D5 C5 | A4/3 R |
+  D5 Bb4/.5 D5/.5 G5/1.5 F5/.5 | F5 D5/.5 A4/.5 D5/2 | Eb5 G5/.5 F5/.5 Eb5 C5 | D5/1.5 Bb4/.5 F4/2 |
+  Eb4/.5 G4/.5 C5 Eb5 D5 | C5/1.5 A4/.5 F4 A4 | Bb4/2 D5 F4 | Bb4/3 R`;
 
 const TRACKS = {
-  piano_soft: {
-    bpm: 72, bpb: 4, reverb: 0.42,
-    chords: PIANO_SOFT_CHORDS,
+  title_theme: {
+    bpm: 112, bpb: 4, reverb: 0.3,
+    chords: THEME_CHORDS,
     parts: [
-      { inst: 'piano', vel: 0.5, melody: PIANO_SOFT_MELODY },
-      { inst: 'piano', vel: 0.2, pattern: 'arp8' },
-      { inst: 'pad', vel: 0.05, pattern: 'pad', from: 8 },
+      { inst: 'marimba', vel: 0.3, melody: THEME_MELODY },
+      { inst: 'flute', vel: 0.07, melody: THEME_MELODY, from: 8 },
+      { inst: 'pluck', vel: 0.09, pattern: 'skip' },
+      { inst: 'bass', vel: 0.2, pattern: 'twostep' },
+      { inst: 'kick', vel: 0.16, pattern: 'kicks' },
+      { inst: 'brush', vel: 0.05, pattern: 'backbeat' },
+    ],
+  },
+
+  piano_soft: {
+    bpm: 70, bpb: 4, reverb: 0.45,
+    chords: WARM_CHORDS,
+    parts: [
+      { inst: 'piano', vel: 0.34, melody: WARM_MELODY },
+      { inst: 'piano', vel: 0.13, pattern: 'roll' },
+      { inst: 'pad', vel: 0.035, pattern: 'pad', from: 8 },
     ],
   },
 
   piano_soft_reprise: {
-    bpm: 66, bpb: 4, reverb: 0.5, transpose: 2,
-    chords: PIANO_SOFT_CHORDS,
+    bpm: 62, bpb: 4, reverb: 0.55,
+    chords: WARM_CHORDS,
     parts: [
-      { inst: 'piano', vel: 0.46, melody: PIANO_SOFT_MELODY },
-      { inst: 'bell', vel: 0.07, melody: PIANO_SOFT_MELODY, shift: 12, from: 8 },
-      { inst: 'piano', vel: 0.16, pattern: 'arp8' },
-      { inst: 'strings', vel: 0.07, pattern: 'pad' },
-      { inst: 'bass', vel: 0.16, pattern: 'root' },
+      { inst: 'keys', vel: 0.26, melody: WARM_MELODY },
+      { inst: 'piano', vel: 0.12, pattern: 'roll' },
+      { inst: 'strings', vel: 0.05, pattern: 'pad' },
+      { inst: 'flute', vel: 0.05, melody: WARM_MELODY, from: 8 },
+      { inst: 'bass', vel: 0.12, pattern: 'root' },
     ],
   },
 
   guitar_light: {
-    bpm: 104, bpb: 4, reverb: 0.25,
-    chords: ['G', 'D/F#', 'Em', 'C', 'G', 'D', 'C', 'D', 'Em', 'C', 'G', 'D', 'C', 'D', 'G', 'G'],
+    bpm: 90, bpb: 4, reverb: 0.3,
+    chords: ['A', 'E/G#', 'F#m7', 'Dmaj7', 'A', 'C#m7', 'Dmaj7', 'E7sus4', 'F#m', 'C#m', 'Dmaj7', 'A', 'Bm7', 'E7', 'A', 'A'],
     parts: [
-      { inst: 'flute', vel: 0.2, melody: `
-        B4/.5 D5/.5 G5 F#5/.5 E5/.5 D5 | A4/.5 D5/.5 F#5 E5/.5 D5/.5 A4 | G4/.5 B4/.5 E5 D5/.5 B4/.5 G4 | E5/1.5 D5/.5 C5/2 |
-        B4/.5 D5/.5 G5 A5/.5 B5/.5 G5 | A5/1.5 F#5/.5 D5/2 | E5/.5 G5/.5 E5 D5/.5 C5/.5 B4 | A4/3 R |
-        B4 E5/.5 F#5/.5 G5 B5/.5 G5/.5 | A5/1.5 G5/.5 E5/2 | D5/.5 G5/.5 B5 A5/.5 G5/.5 D5 | F#5/2 A5/2 |
-        G5/.5 E5/.5 C5 E5/.5 G5/.5 C6 | B5/.5 A5/.5 F#5 D5/.5 E5/.5 F#5 | G5/4 | R/2 D5/.5 C5/.5 B4/.5 A4/.5` },
-      { inst: 'guitar', vel: 0.24, pattern: 'pick8' },
-      { inst: 'bass', vel: 0.22, pattern: 'halves' },
-      { inst: 'shaker', vel: 0.025, pattern: 'shaker', from: 8 },
+      { inst: 'flute', vel: 0.13, melody: `
+        C#5/1.5 B4/.5 A4/2 | B4 G#4 E4/2 | A4 C#5 E5/1.5 C#5/.5 | D5/3 R |
+        E5/1.5 C#5/.5 A4/2 | G#4 B4 E5/2 | F#5 E5 C#5 A4 | B4/3 R |
+        A4 C#5 F#5/2 | E5/1.5 C#5/.5 G#4/2 | F#4 A4 D5 C#5 | C#5/2 E4/2 |
+        D4 F#4 B4 A4 | G#4/2 B4/2 | A4/4 | R/4` },
+      { inst: 'pluck', vel: 0.2, pattern: 'finger' },
+      { inst: 'bass', vel: 0.15, pattern: 'root' },
     ],
   },
 
   market_bustle: {
-    bpm: 120, bpb: 4, reverb: 0.18, noise: 0.03,
-    chords: ['D', 'G', 'A', 'D', 'Bm', 'G', 'A', 'A', 'D', 'G', 'A', 'Bm', 'G', 'A', 'D', 'D'],
+    bpm: 104, bpb: 4, reverb: 0.22, noise: 0.012,
+    chords: ['G', 'Em7', 'Am7', 'D7', 'G', 'Bm7', 'C', 'D', 'C', 'D', 'Bm7', 'Em', 'Am7', 'D7', 'G', 'G'],
     parts: [
-      { inst: 'flute', vel: 0.17, melody: `
-        F#5/.5 A5/.5 F#5/.5 D5/.5 E5 F#5 | G5/.5 B5/.5 G5/.5 E5/.5 D5 B4 | C#5/.5 E5/.5 A5 G5/.5 F#5/.5 E5 | D5/1.5 A4/.5 D5/2 |
-        B4/.5 D5/.5 F#5 B5/.5 A5/.5 F#5 | G5/.5 F#5/.5 E5 D5/.5 E5/.5 G5 | A5 E5/.5 F#5/.5 G5 F#5/.5 E5/.5 | A4/2 R/2 |
-        F#5/.5 A5/.5 D6 C#6/.5 B5/.5 A5 | B5/.5 G5/.5 D5 E5/.5 F#5/.5 G5 | A5/.5 G5/.5 F#5/.5 E5/.5 C#5 E5 | D5/.5 F#5/.5 B5 A5/2 |
-        G5/.5 A5/.5 B5 D6 B5 | A5/.5 G5/.5 F#5 E5 C#5 | D5 F#5 A5 D6 | R/4` },
-      { inst: 'uke', vel: 0.17, pattern: 'strum' },
-      { inst: 'bass', vel: 0.24, pattern: 'bounce' },
-      { inst: 'shaker', vel: 0.04, pattern: 'shaker' },
-    ],
-  },
-
-  strings_tense: {
-    bpm: 70, bpb: 4, reverb: 0.4,
-    chords: ['Cm', 'Cm', 'Ab', 'G', 'Fm', 'Cm/Eb', 'Ddim', 'G7', 'Cm', 'Bb', 'Ab', 'Fm', 'Cm/G', 'Ab', 'G', 'G'],
-    parts: [
-      { inst: 'violin', vel: 0.13, melody: `
-        G4/4 | Ab4/2 G4/2 | C5/3 Bb4 | B4/4 |
-        C5/2 Ab4/2 | G4/3 Eb4 | F4/2 Ab4/2 | G4/4 |
-        Eb5/3 D5 | D5/2 F5/2 | Eb5/2 C5/2 | Ab4/4 |
-        G4/2 C5/2 | Eb5/2 D5 C5 | B4/4 | R/4` },
-      { inst: 'cello', vel: 0.16, pattern: 'ostinato' },
-      { inst: 'strings', vel: 0.08, pattern: 'pad' },
-      { inst: 'timpani', vel: 0.22, pattern: 'pulse' },
-    ],
-  },
-
-  piano_solo_sad: {
-    bpm: 58, bpb: 4, reverb: 0.52,
-    chords: ['Am', 'F', 'C', 'G', 'Am', 'F', 'Dm', 'E', 'F', 'G', 'Em', 'Am', 'Dm', 'G', 'Esus4', 'E'],
-    parts: [
-      { inst: 'piano', vel: 0.44, melody: `
-        E5/1.5 D5/.5 C5 B4 | C5/2 A4/2 | G4 C5 E5 G5 | F5/1.5 E5/.5 D5/2 |
-        E5/1.5 A5/.5 G5 E5 | F5/1.5 E5/.5 C5/2 | D5 F5 A5 G5/.5 F5/.5 | E5/2 G#4/2 |
-        A4 C5 F5 A5 | G5/1.5 F5/.5 D5/2 | E5 G5 B5 A5/.5 G5/.5 | A5/2 E5/2 |
-        F5/1.5 E5/.5 D5 A4 | B4/1.5 C5/.5 D5 G5 | A5/2 G#5/2 | E5/3 R` },
-      { inst: 'piano', vel: 0.18, pattern: 'arp8' },
-    ],
-  },
-
-  title_theme: {
-    bpm: 132, bpb: 4, reverb: 0.3,
-    chords: TITLE_CHORDS,
-    parts: [
-      { inst: 'glock', vel: 0.26, melody: TITLE_MELODY },
-      { inst: 'flute', vel: 0.08, melody: TITLE_MELODY, shift: -12, from: 8 },
-      { inst: 'guitar', vel: 0.13, pattern: 'offbeat' },
-      { inst: 'bass', vel: 0.24, pattern: 'bounce' },
-      { inst: 'shaker', vel: 0.035, pattern: 'shaker' },
-      { inst: 'snap', vel: 0.05, pattern: 'backbeat' },
-      { inst: 'kick', vel: 0.16, pattern: 'kicks', from: 8 },
-    ],
-  },
-
-  ending_theme: {
-    bpm: 76, bpb: 4, reverb: 0.55,
-    chords: TITLE_CHORDS,
-    parts: [
-      { inst: 'piano', vel: 0.42, melody: TITLE_MELODY },
-      { inst: 'bell', vel: 0.06, melody: TITLE_MELODY, shift: 12, from: 8 },
-      { inst: 'piano', vel: 0.15, pattern: 'arp8' },
-      { inst: 'strings', vel: 0.07, pattern: 'pad' },
-      { inst: 'bass', vel: 0.16, pattern: 'root' },
+      { inst: 'marimba', vel: 0.27, melody: `
+        D5/.5 B4/.5 G4 A4/.5 B4/.5 D5 | E5/.5 D5/.5 B4 G4/2 | C5/.5 E5/.5 A4 C5/.5 E5/.5 G5 | F#5/.5 E5/.5 D5/1.5 R/1.5 |
+        B4/.5 D5/.5 G5 F#5/.5 E5/.5 D5 | D5 F#5/.5 D5/.5 B4/2 | E5/.5 G5/.5 E5 C5 E5 | D5/2 A4 R |
+        E5 G5/.5 E5/.5 C5/2 | F#5 A5/.5 F#5/.5 D5/2 | D5 B4/.5 D5/.5 F#5 D5 | E5/3 R |
+        C5/.5 B4/.5 A4 E5 C5 | A4/.5 C5/.5 D5 F#5 A4 | G4 B4 D5 B4 | G4/2 R/2` },
+      { inst: 'pluck', vel: 0.1, pattern: 'skip' },
+      { inst: 'bass', vel: 0.19, pattern: 'twostep' },
+      { inst: 'tick', vel: 0.02, pattern: 'hats' },
+      { inst: 'brush', vel: 0.035, pattern: 'backbeat' },
     ],
   },
 
   jazz_lazy: {
-    bpm: 78, bpb: 4, reverb: 0.4, swing: 0.16,
-    chords: ['Dm9', 'G9', 'Cmaj7', 'Am7', 'Dm9', 'G9', 'Em7', 'A7', 'Fmaj7', 'Fm7', 'Em7', 'A7', 'Dm7', 'G7sus4', 'Cmaj7', 'A7'],
+    bpm: 72, bpb: 4, reverb: 0.42, swing: 0.17,
+    chords: ['Fmaj7', 'Dm7', 'Gm7', 'C7', 'Am7', 'D7', 'Gm9', 'C9', 'Bbmaj7', 'Bbm7', 'Am7', 'Dm7', 'Gm7', 'C7sus4', 'Fmaj7', 'C7'],
     parts: [
-      { inst: 'epiano', vel: 0.24, melody: `
-        R/.5 F4/.5 A4/.5 C5/.5 E5/1.5 D5/.5 | B4/1.5 A4/.5 F4/2 | R/.5 E4/.5 G4/.5 B4/.5 D5/2 | C5/1.5 B4/.5 A4/2 |
-        R/.5 A4/.5 C5/.5 E5/.5 F5/1.5 E5/.5 | D5/1.5 B4/.5 A4/2 | G4/.5 B4/.5 D5 E5/2 | C#5/3 R |
-        A4 C5 E5/1.5 D5/.5 | C5/1.5 Ab4/.5 F4/2 | G4 B4 D5 G5 | E5/1.5 C#5/.5 A4/2 |
-        F4/.5 A4/.5 C5 E5 D5 | C5/2 F5/2 | E5/3 R | R/2 C#5 E4` },
-      { inst: 'epiano', vel: 0.09, pattern: 'block' },
-      { inst: 'bass', vel: 0.22, pattern: 'walk' },
-      { inst: 'shaker', vel: 0.022, pattern: 'shaker' },
-      { inst: 'snap', vel: 0.035, pattern: 'backbeat' },
+      { inst: 'keys', vel: 0.23, melody: `
+        R/.5 A4/.5 C5 E5/2 | D5/1.5 C5/.5 A4/2 | R/.5 Bb4/.5 D5 F5/1.5 D5/.5 | E5/3 R |
+        R/.5 C5/.5 E5 G5 E5 | F#5/1.5 D5/.5 A4/2 | Bb4 D5 A4/2 | G4/3 R |
+        D5/1.5 F5/.5 A4/2 | Db5/1.5 F5/.5 Ab4/2 | C5 E5 G4/2 | F4 A4 D5/2 |
+        Bb4 D5 F5 D5 | Bb4/2 G4/2 | A4/3 R | R/4` },
+      { inst: 'keys', vel: 0.075, pattern: 'comp' },
+      { inst: 'bass', vel: 0.18, pattern: 'walk' },
+      { inst: 'tick', vel: 0.014, pattern: 'hats' },
+      { inst: 'brush', vel: 0.035, pattern: 'backbeat' },
+    ],
+  },
+
+  strings_tense: {
+    bpm: 64, bpb: 4, reverb: 0.5,
+    chords: ['Fm', 'Db', 'Bbm7', 'C7sus4', 'Fm', 'Ab/Eb', 'Db', 'C', 'Bbm', 'Fm/Ab', 'Gm7b5', 'C', 'Db', 'Bbm7', 'C7sus4', 'C'],
+    parts: [
+      { inst: 'strings', vel: 0.13, melody: `
+        C4/4 | Db4/2 F4/2 | Ab4/3 F4 | G4/4 |
+        Ab4/2 F4/2 | Eb4/3 C4 | Db4/2 Ab4/2 | G4/4 |
+        F4/2 Bb4/2 | C5/3 Ab4 | Bb4/2 G4/2 | E4/4 |
+        F4/2 Ab4/2 | Db5/2 Bb4/2 | G4/4 | R/4` },
+      { inst: 'pad', vel: 0.055, pattern: 'pad' },
+      { inst: 'bass', vel: 0.2, pattern: 'root' },
+      { inst: 'pluck', vel: 0.07, pattern: 'drip' },
     ],
   },
 
   drums_low: {
-    bpm: 66, bpb: 4, reverb: 0.45,
-    chords: ['Dm', 'Dm', 'Bb', 'A', 'Dm', 'Dm', 'Gm', 'A', 'Dm', 'Bb', 'Gm', 'A', 'Dm', 'Dm', 'Bb', 'A'],
+    bpm: 62, bpb: 4, reverb: 0.5,
+    chords: ['Bm', 'Bm', 'G', 'F#', 'Bm', 'Bm', 'Em', 'F#', 'Bm', 'G', 'Em', 'F#', 'Bm', 'Bm', 'G', 'F#'],
     parts: [
-      { inst: 'kick', vel: 0.55, pattern: 'heart' },
-      { inst: 'taiko', vel: 0.18, pattern: 'taiko', from: 8 },
+      { inst: 'kick', vel: 0.4, pattern: 'heart' },
+      { inst: 'boom', vel: 0.16, pattern: 'march', from: 8 },
       { inst: 'pad', vel: 0.06, pattern: 'drone' },
-      { inst: 'cello', vel: 0.1, melody: `
-        D3/4 | R/4 | Bb2/4 | A2/4 | D3/2 F3/2 | E3/4 | G2/4 | A2/3 R |
-        A3/4 | Bb3/2 F3/2 | G3/4 | E3/4 | D3/4 | R/4 | Bb2/2 D3/2 | C#3/3 R` },
+      { inst: 'strings', vel: 0.09, melody: `
+        B3/4 | R/4 | D4/4 | C#4/4 | F#4/4 | R/4 | E4/4 | C#4/3 R |
+        D4/4 | B3/4 | G4/4 | F#4/4 | D4/4 | R/4 | B3/4 | A#3/3 R` },
     ],
   },
 
   electro_tense: {
-    bpm: 140, bpb: 4, reverb: 0.18,
-    chords: ['Em', 'Em', 'C', 'D', 'Em', 'Em', 'Am', 'B7', 'Em', 'Em', 'C', 'D', 'C', 'D', 'B7', 'B7'],
+    bpm: 122, bpb: 4, reverb: 0.28,
+    chords: ['Am', 'Am', 'F', 'G', 'Am', 'Am', 'Dm', 'E7', 'Am', 'C', 'F', 'G', 'F', 'G', 'E7', 'E7'],
     parts: [
-      { inst: 'kick', vel: 0.34, pattern: 'four' },
-      { inst: 'snare', vel: 0.13, pattern: 'backbeat' },
-      { inst: 'hat', vel: 0.05, pattern: 'hats' },
-      { inst: 'synthbass', vel: 0.2, pattern: 'ostinato' },
-      { inst: 'lead', vel: 0.055, melody: `
-        R/4 | R/2 E5/.5 G5/.5 B5 | R/4 | R/2 F#5/.5 A5/.5 D6 | R/4 | R/2 B5/.5 G5/.5 E5 | A5/2 C6/2 | B5/3 R |
-        E5/.5 R/.5 E5/.5 G5/.5 B5/2 | R/4 | E5/.5 R/.5 G5/.5 C6/.5 E6/2 | D6/2 A5/2 | G5/2 E5/2 | A5/2 F#5/2 | B5/4 | R/4` },
-      { inst: 'pad', vel: 0.03, pattern: 'pad' },
+      { inst: 'kick', vel: 0.24, pattern: 'four' },
+      { inst: 'brush', vel: 0.05, pattern: 'backbeat' },
+      { inst: 'tick', vel: 0.018, pattern: 'hats' },
+      { inst: 'bass', vel: 0.17, pattern: 'pulse8' },
+      { inst: 'pluck', vel: 0.09, pattern: 'ripple' },
+      { inst: 'keys', vel: 0.13, melody: `
+        R/4 | R/2 E4 A4 | C5/4 | B4/2 D5/2 | R/4 | R/2 C5 E5 | D5/2 F4/2 | G#4/3 R |
+        A4/2 E5/2 | G4/2 E4/2 | F4 A4 C5/2 | D5/3 R | C5/2 A4/2 | B4/2 D5/2 | B4/4 | R/4` },
     ],
   },
 
   fight_theme: {
-    bpm: 156, bpb: 4, reverb: 0.16,
-    chords: ['Am', 'F', 'G', 'Am', 'Am', 'F', 'G', 'E', 'F', 'G', 'Em', 'Am', 'Dm', 'G', 'E', 'E'],
+    bpm: 136, bpb: 4, reverb: 0.22,
+    chords: ['Dm', 'Bb', 'C', 'Dm', 'Dm', 'Bb', 'C', 'A', 'Bb', 'C', 'Am', 'Dm', 'Gm', 'C', 'A', 'A'],
     parts: [
-      { inst: 'lead', vel: 0.11, melody: `
-        A4/.5 C5/.5 E5/.5 A5/.5 G5 E5 | F5/1.5 E5/.5 C5 A4 | B4/.5 D5/.5 G5/.5 B5/.5 A5 G5 | A5/3 R |
-        E5/.5 A5/.5 C6/.5 B5/.5 A5 E5 | F5/.5 A5/.5 C6 A5 F5 | G5/.5 B5/.5 D6 B5 G5 | G#5/3 R |
-        A5/.5 A5/.5 C6 A5/.5 G5/.5 F5 | B5/.5 B5/.5 D6 B5/.5 A5/.5 G5 | G5 B5 E6 D6 | C6/2 A5/2 |
-        D5/.5 F5/.5 A5 D6 C6 | B5/.5 A5/.5 G5 D5 G5 | E5 G#5 B5 E6 | R/2 E5/.5 G#5/.5 B5` },
-      { inst: 'synthbass', vel: 0.2, pattern: 'ostinato' },
-      { inst: 'kick', vel: 0.34, pattern: 'rock' },
-      { inst: 'snare', vel: 0.16, pattern: 'backbeat' },
-      { inst: 'hat', vel: 0.055, pattern: 'hats' },
-      { inst: 'strings', vel: 0.05, pattern: 'pad' },
+      { inst: 'horn', vel: 0.14, melody: `
+        D4/.5 F4/.5 A4 D5/1.5 C5/.5 | Bb4 A4/.5 F4/.5 D4/2 | E4/.5 G4/.5 C5 E5 D5/.5 C5/.5 | D5/3 R |
+        A4/.5 D5/.5 F5 E5 D5 | D5/1.5 Bb4/.5 F4/2 | G4 C5 E5/1.5 C5/.5 | C#5/3 R |
+        D5 D5/.5 F5/.5 D5 Bb4 | E5 E5/.5 G5/.5 E5 C5 | C5 E5 A4 C5 | D5/2 F4/2 |
+        G4/.5 Bb4/.5 D5 G5 F5 | E5 C5 G4 C5 | C#5 E5 A4 C#5 | E5/2 R/2` },
+      { inst: 'bass', vel: 0.19, pattern: 'pulse8' },
+      { inst: 'pluck', vel: 0.07, pattern: 'skip' },
+      { inst: 'kick', vel: 0.24, pattern: 'four' },
+      { inst: 'brush', vel: 0.07, pattern: 'backbeat' },
+      { inst: 'tick', vel: 0.018, pattern: 'hats' },
+      { inst: 'strings', vel: 0.04, pattern: 'pad' },
     ],
   },
 
   boss_theme: {
-    bpm: 168, bpb: 4, reverb: 0.22,
-    chords: ['Cm', 'Cm', 'Ab', 'G', 'Cm', 'Db', 'Ab', 'G7', 'Fm', 'Cm', 'Db', 'G', 'Fm', 'Ab', 'G7', 'G7'],
+    bpm: 148, bpb: 4, reverb: 0.26,
+    chords: ['Gm', 'Gm', 'Eb', 'D', 'Gm', 'Ab', 'Eb', 'D7', 'Cm', 'Gm', 'Ab', 'D', 'Cm', 'Eb', 'D7', 'D7'],
     parts: [
-      { inst: 'violin', vel: 0.15, melody: `
-        C5/1.5 Eb5/.5 G5 F#5 | G5/2 Eb5 C5 | C5 Eb5 Ab5 G5 | B4/2 D5/2 |
-        Eb5/1.5 G5/.5 C6 B5 | Db6/2 Ab5 F5 | Eb5 Ab5 C6 Eb6 | D6/3 R |
-        C6/.5 Bb5/.5 Ab5 F5 Ab5 | G5/1.5 Eb5/.5 C5/2 | F5 Ab5 Db6 C6 | B5/2 G5/2 |
-        Ab5/.5 G5/.5 F5 C6 Ab5 | Eb6/2 C6/2 | D6 B5 G5 F5 | D5/2 B4/2` },
-      { inst: 'synthbass', vel: 0.2, pattern: 'ostinato' },
-      { inst: 'cello', vel: 0.1, pattern: 'ostinato', oct: 1 },
-      { inst: 'kick', vel: 0.34, pattern: 'rock' },
-      { inst: 'snare', vel: 0.16, pattern: 'backbeat' },
-      { inst: 'hat', vel: 0.06, pattern: 'hats' },
-      { inst: 'timpani', vel: 0.2, pattern: 'pulse' },
+      { inst: 'horn', vel: 0.15, melody: `
+        G4/1.5 Bb4/.5 D5 C#5 | D5/2 Bb4 G4 | G4 Bb4 Eb5 D5 | F#4/2 A4/2 |
+        Bb4/1.5 D5/.5 G5 F#5 | Eb5/2 C5 Ab4 | Bb4 Eb5 G5 Eb5 | D5/3 R |
+        Eb5 D5 C5 G4 | D5/1.5 Bb4/.5 G4/2 | C5 Eb5 Ab5 G5 | F#5/2 D5/2 |
+        G4 C5 Eb5 G5 | Bb4/2 G4/2 | A4 C5 F#4 A4 | D5/2 R/2` },
+      { inst: 'bass', vel: 0.19, pattern: 'pulse8' },
+      { inst: 'pluck', vel: 0.08, pattern: 'ripple' },
+      { inst: 'kick', vel: 0.24, pattern: 'drive' },
+      { inst: 'brush', vel: 0.075, pattern: 'backbeat' },
+      { inst: 'tick', vel: 0.02, pattern: 'hats' },
+      { inst: 'boom', vel: 0.12, pattern: 'march' },
+    ],
+  },
+
+  piano_solo_sad: {
+    bpm: 66, bpb: 3, reverb: 0.55,
+    chords: ['Em', 'C', 'G', 'D/F#', 'Em', 'C', 'Am7', 'B7', 'C', 'D', 'Bm7', 'Em', 'Am7', 'D7', 'B7sus4', 'B7'],
+    parts: [
+      { inst: 'piano', vel: 0.33, melody: `
+        B4/2 G4 | E4/2 G4 | D5/2 B4 | A4/3 |
+        G4 B4 E5 | E5/2 C5 | A4 C5 E5 | D#5/3 |
+        E5/2 G5 | F#5/2 D5 | D5 B4 F#4 | G4/3 |
+        C5/2 A4 | F#4 A4 C5 | E4/2 F#4 | D#4/3` },
+      { inst: 'piano', vel: 0.12, pattern: 'sway' },
+    ],
+  },
+
+  ending_theme: {
+    bpm: 72, bpb: 4, reverb: 0.55,
+    chords: THEME_CHORDS,
+    parts: [
+      { inst: 'piano', vel: 0.32, melody: THEME_MELODY },
+      { inst: 'piano', vel: 0.12, pattern: 'roll' },
+      { inst: 'strings', vel: 0.05, pattern: 'pad' },
+      { inst: 'flute', vel: 0.05, melody: THEME_MELODY, from: 8 },
+      { inst: 'bass', vel: 0.12, pattern: 'root' },
     ],
   },
 };
@@ -259,63 +259,32 @@ function parseMelody(str) {
 
 // 伴奏型：回傳 [拍位置, 長度, midi, 力度倍率]
 const PATTERNS = {
-  arp8(ch, bpb, o) {
-    const bass = near(ch.bass, 36 + o), up = tonesFrom(ch, bass + 7, 4);
-    const seq = bpb === 3 ? [bass, up[0], up[1], up[2], up[1], up[0]] : [bass, up[0], up[1], up[2], up[3], up[2], up[1], up[0]];
-    return seq.map((n, i) => [i * 0.5, 1.2, n, i === 0 ? 1 : 0.75]);
+  roll(ch, bpb, o) {          // 慢慢滾開的分解和弦
+    const bass = near(ch.bass, 41), up = tonesFrom(ch, bass + 7, 3);
+    return [bass, up[0], up[1], up[2], up[1], up[0]].map((n, i) => [[0, 0.5, 1, 2, 2.75, 3.25][i], 1.4, n, i ? 0.7 : 1]);
   },
-  pick8(ch, bpb, o) {
-    const bass = near(ch.bass, 40 + o), up = tonesFrom(ch, 55 + o, 3);
-    const seq = [bass, up[1], up[2], up[1], bass + 7, up[1], up[2], up[0]];
-    return seq.map((n, i) => [i * 0.5, 0.9, n, i % 2 ? 0.7 : 1]);
+  finger(ch) {                // 吉他指彈
+    const bass = near(ch.bass, 43), up = tonesFrom(ch, 55, 4);
+    return [bass, up[1], up[2], up[3], bass + 7, up[2], up[1], up[2]].map((n, i) => [i * 0.5, 1, n, i % 4 ? 0.65 : 1]);
   },
-  pad(ch, bpb, o) { return tonesFrom(ch, 55 + o, 4).map(n => [0, bpb, n, 1]); },
-  drone(ch, bpb, o) { return [[0, bpb, near(ch.root, 40 + o), 1], [0, bpb, near(ch.root, 40 + o) + 7, 0.7]]; },
-  block(ch, bpb, o) {
-    const t = tonesFrom(ch, 57 + o, 4);
-    return [0, 2].flatMap(b => t.map((n, i) => [b + i * 0.03, 1.8, n, b ? 0.7 : 1]));
-  },
-  strum(ch, bpb, o) {
-    const t = tonesFrom(ch, 60 + o, 4);
-    return [[0, 1], [1, 0.6], [1.5, 0.7], [2.5, 0.8], [3, 0.6], [3.5, 0.7]].flatMap(([b, v], k) =>
-      t.map((n, i) => [b + (k % 2 ? (3 - i) : i) * 0.012, 0.35, n, v]));
-  },
-  offbeat(ch, bpb, o) {
-    const t = tonesFrom(ch, 64 + o, 3);
-    return [0.5, 1.5, 2.5, 3.5].flatMap(b => t.map(n => [b, 0.22, n, 0.8]));
-  },
-  waltz(ch, bpb, o) {
-    const bass = near(ch.bass, 40 + o), t = tonesFrom(ch, 60 + o, 3);
-    return [[0, 1.2, bass, 1], ...[1, 2].flatMap(b => t.map(n => [b, 0.8, n, 0.6]))];
-  },
-  root(ch, bpb, o) { return [[0, bpb, near(ch.bass, 36 + o), 1]]; },
-  halves(ch, bpb, o) { const r = near(ch.bass, 36 + o); return [[0, 1.8, r, 1], [2, 1.8, r + 7, 0.8]]; },
-  bounce(ch, bpb, o) {
-    const r = near(ch.bass, 36 + o);
-    return [[0, 0.45, r, 1], [1, 0.45, r + 12, 0.6], [2, 0.45, r + 7, 0.85], [3, 0.45, r + 12, 0.6]];
-  },
-  ostinato(ch, bpb, o) {
-    const r = near(ch.bass, 36 + o);
-    return Array.from({ length: 8 }, (_, i) => [i * 0.5, 0.42, i % 2 ? r + 12 : r, i % 4 === 0 ? 1 : 0.7]);
-  },
-  shaker(ch, bpb) { return Array.from({ length: bpb * 2 }, (_, i) => [i * 0.5, 0.05, 0, i % 2 ? 0.55 : 1]); },
-  backbeat() { return [[1, 0.05, 0, 1], [3, 0.05, 0, 1]]; },
-  pulse(ch) { return [[0, 1, near(ch.root, 36), 1], [2.5, 1, near(ch.root, 36), 0.5]]; },
-  walk(ch) { const r = near(ch.bass, 36); return [0, 1, 2, 3].map(b => [b, 0.85, r + [0, ch.ivs[1], 7, ch.ivs[1]][b], b ? 0.75 : 1]); },
+  skip(ch) { const t = tonesFrom(ch, 57, 3); return [1, 2.5, 3].flatMap(b => t.map(n => [b, 0.3, n, 0.8])); },
+  comp(ch) { const t = tonesFrom(ch, 53, 4); return [[0, 1.4], [2.5, 1]].flatMap(([b, d]) => t.map(n => [b, d, n, 1])); },
+  drip(ch) { const t = tonesFrom(ch, 60, 3); return [[1.5, 0.5, t[2], 1], [3, 0.5, t[1], 0.7]]; },
+  ripple(ch) { const t = tonesFrom(ch, 57, 4); return [0, 1, 2, 3, 2, 1, 2, 3].map((k, i) => [i * 0.5, 0.3, t[k], i % 2 ? 0.6 : 1]); },
+  pad(ch) { return tonesFrom(ch, 52, 3).map(n => [0, 4, n, 1]); },
+  drone(ch, bpb) { return [[0, bpb, near(ch.root, 40), 1], [0, bpb, near(ch.root, 40) + 7, 0.6]]; },
+  root(ch, bpb) { return [[0, bpb, near(ch.bass, 38), 1]]; },
+  twostep(ch) { const r = near(ch.bass, 38); return [[0, 0.8, r, 1], [2, 0.8, r + 7, 0.8]]; },
+  walk(ch) { const r = near(ch.bass, 38); return [0, 1, 2, 3].map(b => [b, 0.85, r + [0, ch.ivs[1], 7, ch.ivs[1]][b], b ? 0.75 : 1]); },
+  pulse8(ch) { const r = near(ch.bass, 38); return Array.from({ length: 8 }, (_, i) => [i * 0.5, 0.4, i === 3 || i === 7 ? r + 7 : r, i % 2 ? 0.65 : 1]); },
+  sway(ch) { const bass = near(ch.bass, 41), t = tonesFrom(ch, bass + 7, 3); return [[0, 1.6, bass, 1], [1, 1.4, t[0], 0.7], [2, 1, t[1], 0.6]]; },
   kicks() { return [[0, 0.3, 0, 1], [2, 0.3, 0, 0.8]]; },
-  four() { return [0, 1, 2, 3].map(b => [b, 0.3, 0, 1]); },
-  rock(ch, bpb, o, bar) { const h = [[0, 0.3, 0, 1], [1.5, 0.3, 0, 0.6], [2, 0.3, 0, 0.9]]; if (bar % 4 === 3) h.push([3.5, 0.3, 0, 0.8]); return h; },
-  heart() { return [[0, 0.3, 0, 1], [0.45, 0.3, 0, 0.6], [2, 0.3, 0, 0.9], [2.45, 0.3, 0, 0.5]]; },
-  hats() { return Array.from({ length: 8 }, (_, i) => [i * 0.5, 0.05, 0, i % 2 ? 1 : 0.55]); },
-  taiko(ch, bpb, o, bar) {
-    const hits = [[0, 1], [1.5, 0.6], [2, 0.85], [3, 0.7]];
-    if (bar % 4 === 3) hits.push([3.5, 0.6], [3.75, 0.7]);
-    return hits.map(([b, v]) => [b, 0.4, 0, v]);
-  },
-  shami(ch, bpb, o) {
-    const r = near(ch.root, 64 + o);
-    return [[0, 0.2, r, 1], [0.75, 0.2, r, 0.6], [1.5, 0.2, r + 12, 0.8], [2, 0.2, r, 0.7], [3, 0.2, r + 7, 0.8], [3.5, 0.2, r, 0.6]];
-  },
+  four() { return [0, 1, 2, 3].map(b => [b, 0.3, 0, b % 2 ? 0.75 : 1]); },
+  drive() { return [[0, 0.3, 0, 1], [1, 0.3, 0, 0.7], [1.5, 0.3, 0, 0.6], [2, 0.3, 0, 1], [3, 0.3, 0, 0.7]]; },
+  heart() { return [[0, 0.3, 0, 1], [0.45, 0.3, 0, 0.55], [2, 0.3, 0, 0.85], [2.45, 0.3, 0, 0.45]]; },
+  march(ch, bpb, o, bar) { const h = [[0, 1], [2.5, 0.6], [3, 0.8]]; if (bar % 4 === 3) h.push([3.5, 0.55]); return h.map(([b, v]) => [b, 0.4, 0, v]); },
+  hats() { return Array.from({ length: 8 }, (_, i) => [i * 0.5, 0.05, 0, i % 2 ? 1 : 0.5]); },
+  backbeat() { return [[1, 0.05, 0, 1], [3, 0.05, 0, 1]]; },
 };
 
 function compile(id) {
@@ -374,164 +343,89 @@ function vibrato(target, t, stop, rate, depthCents, delay = 0) {
   l.connect(g); g.connect(target); l.start(t); l.stop(stop);
 }
 
+// 只用正弦波與三角波（沒有鋸齒波、方波），起音稍緩、高頻用低通收掉，聽起來比較柔和
 const VOICES = {
   piano(t, m, dur, v, out) {
-    const f = hz(m), tOff = t + Math.max(dur, 0.15), stop = tOff + 1.2;
-    const g = gainNode(0, out);
-    const filt = lp(Math.min(f * 7, 9000), 0.5, g);
-    filt.frequency.setTargetAtTime(Math.min(f * 3, 5000), t, 0.5);
-    osc('triangle', f, t, stop, filt);
-    const h = gainNode(0.22, filt); osc('sine', f * 2, t, stop, h);
-    const h3 = gainNode(0.06, filt); osc('sine', f * 3.01, t, stop, h3);
-    const decay = Math.max(0.5, 1.6 - (m - 60) * 0.03);
-    env(g, t, 0.006, v, decay, 0.0, tOff, 0.5);
+    const f = hz(m), tOff = t + Math.max(dur, 0.2), stop = tOff + 1.4;
+    const g = gainNode(0, out), filt = lp(Math.min(f * 4, 3200), 0.3, g);
+    osc('sine', f, t, stop, filt);
+    osc('sine', f * 2, t, stop, gainNode(0.16, filt));
+    osc('triangle', f, t, stop, gainNode(0.3, filt), 3);
+    env(g, t, 0.014, v, Math.max(0.5, 1.5 - (m - 60) * 0.03), 0.0, tOff, 0.7);
   },
-  epiano(t, m, dur, v, out) {
-    const f = hz(m), tOff = t + dur, stop = tOff + 1;
+  keys(t, m, dur, v, out) {
+    const f = hz(m), tOff = t + dur, stop = tOff + 1.2;
     const g = gainNode(0, out);
     osc('sine', f, t, stop, g);
-    const bell = gainNode(0, g); osc('sine', f * 4, t, stop, bell);
-    bell.gain.setValueAtTime(0.25, t); bell.gain.setTargetAtTime(0, t, 0.12);
-    env(g, t, 0.01, v, 1.2, 0.15, tOff, 0.6);
+    osc('sine', f * 2, t, stop, gainNode(0.09, g), 4);
+    osc('sine', f, t, stop, gainNode(0.3, g), -5);
+    env(g, t, 0.025, v * 0.85, 1.1, 0.25, tOff, 0.8);
+  },
+  marimba(t, m, dur, v, out) {
+    const f = hz(m), stop = t + 1.2;
+    const g = gainNode(0, out);
+    osc('sine', f, t, stop, g);
+    const hi = gainNode(0, g); osc('sine', f * 4, t, stop, hi);
+    hi.gain.setValueAtTime(0.1, t); hi.gain.setTargetAtTime(0, t, 0.04);
+    env(g, t, 0.008, v, 0.22, 0.0, t + Math.max(dur, 0.3), 0.4);
+  },
+  pluck(t, m, dur, v, out) {
+    const f = hz(m), tOff = t + dur, stop = tOff + 0.9;
+    const g = gainNode(0, out), filt = lp(Math.min(f * 4, 2600), 0.5, g);
+    filt.frequency.setTargetAtTime(f * 1.4, t, 0.1);
+    osc('triangle', f, t, stop, filt); osc('sine', f * 2, t, stop, gainNode(0.12, filt));
+    env(g, t, 0.008, v, 0.35, 0.0, tOff, 0.4);
+  },
+  flute(t, m, dur, v, out) {
+    const f = hz(m), tOff = t + dur * 0.92, stop = tOff + 0.8;
+    const g = gainNode(0, out);
+    const a = osc('sine', f, t, stop, g);
+    osc('triangle', f, t, stop, gainNode(0.12, g));
+    vibrato(a.detune, t, stop, 4.6, 7, 0.3);
+    env(g, t, 0.1, v, 0.6, 0.8, tOff, 0.35);
+  },
+  horn(t, m, dur, v, out) {   // 圓潤的主奏，取代方波合成器
+    const f = hz(m), tOff = t + dur * 0.92, stop = tOff + 0.6;
+    const g = gainNode(0, out), filt = lp(1700, 0.4, g);
+    const a = osc('triangle', f, t, stop, filt, -4);
+    osc('triangle', f, t, stop, filt, 4); osc('sine', f * 2, t, stop, gainNode(0.22, filt));
+    vibrato(a.detune, t, stop, 5, 8, 0.2);
+    env(g, t, 0.035, v, 0.4, 0.7, tOff, 0.25);
   },
   pad(t, m, dur, v, out) {
-    const f = hz(m), tOff = t + dur, stop = tOff + 2;
-    const g = gainNode(0, out), filt = lp(1100, 0.3, g);
-    osc('triangle', f, t, stop, filt, -6); osc('triangle', f, t, stop, filt, 6);
-    osc('sawtooth', f, t, stop, gainNode(0.25, filt));
-    env(g, t, 0.8, v, 1, 0.9, tOff, 1.6);
+    const f = hz(m), tOff = t + dur, stop = tOff + 2.2;
+    const g = gainNode(0, out), filt = lp(800, 0.2, g);
+    osc('triangle', f, t, stop, filt, -5); osc('triangle', f, t, stop, filt, 5);
+    env(g, t, 1.0, v, 1, 0.9, tOff, 1.8);
   },
-  strings(t, m, dur, v, out, cutoff = 1900) {
-    const f = hz(m), tOff = t + dur, stop = tOff + 1.5;
-    const g = gainNode(0, out), filt = lp(cutoff, 0.4, g);
-    const a = osc('sawtooth', f, t, stop, filt, -7), b = osc('sawtooth', f, t, stop, filt, 7);
-    vibrato(a.detune, t, stop, 5.2, 8, 0.3); vibrato(b.detune, t, stop, 5.6, 8, 0.3);
-    env(g, t, 0.35, v, 1, 0.9, tOff, 1.0);
-  },
-  violin(t, m, dur, v, out) {
-    const f = hz(m), tOff = t + dur * 0.97, stop = tOff + 1.2;
-    const g = gainNode(0, out), filt = lp(2600, 0.7, g);
-    const a = osc('sawtooth', f, t, stop, filt);
-    vibrato(a.detune, t, stop, 5.5, 14, Math.min(0.35, dur * 0.4));
-    osc('triangle', f, t, stop, gainNode(0.4, filt));
-    env(g, t, 0.12, v, 0.8, 0.8, tOff, 0.5);
-  },
-  cello(t, m, dur, v, out) {
-    const f = hz(m), tOff = t + dur * 0.95, stop = tOff + 1.4;
-    const g = gainNode(0, out), filt = lp(950, 0.6, g);
-    const a = osc('sawtooth', f, t, stop, filt);
-    vibrato(a.detune, t, stop, 4.8, 12, 0.25);
-    osc('sine', f, t, stop, gainNode(0.6, filt));
-    env(g, t, 0.15, v, 0.8, 0.85, tOff, 0.6);
+  strings(t, m, dur, v, out) {
+    const f = hz(m), tOff = t + dur, stop = tOff + 1.8;
+    const g = gainNode(0, out), filt = lp(1200, 0.2, g);
+    const a = osc('triangle', f, t, stop, filt, -6), b = osc('triangle', f, t, stop, filt, 6);
+    osc('sine', f * 2, t, stop, gainNode(0.14, filt));
+    vibrato(a.detune, t, stop, 4.6, 6, 0.5); vibrato(b.detune, t, stop, 5, 6, 0.5);
+    env(g, t, 0.55, v, 1, 0.92, tOff, 1.3);
   },
   bass(t, m, dur, v, out) {
     const f = hz(m), tOff = t + dur, stop = tOff + 0.6;
-    const g = gainNode(0, out), filt = lp(520, 0.5, g);
-    osc('triangle', f, t, stop, filt); osc('sine', f, t, stop, gainNode(0.7, filt));
-    env(g, t, 0.012, v, 0.6, 0.45, tOff, 0.25);
-  },
-  guitar(t, m, dur, v, out) {
-    const f = hz(m), tOff = t + dur, stop = tOff + 0.9;
-    const g = gainNode(0, out), filt = lp(f * 9, 1.6, g);
-    filt.frequency.setTargetAtTime(f * 2.2, t, 0.09);
-    osc('sawtooth', f, t, stop, filt); osc('triangle', f * 2, t, stop, gainNode(0.3, filt));
-    env(g, t, 0.003, v, 0.35, 0.0, tOff, 0.3);
-  },
-  uke(t, m, dur, v, out) {
-    const f = hz(m), tOff = t + dur, stop = tOff + 0.6;
-    const g = gainNode(0, out), filt = lp(f * 7, 1.2, g);
-    filt.frequency.setTargetAtTime(f * 2.5, t, 0.05);
-    osc('triangle', f, t, stop, filt); osc('sawtooth', f, t, stop, gainNode(0.35, filt));
-    env(g, t, 0.003, v, 0.18, 0.0, tOff, 0.2);
-  },
-  harp(t, m, dur, v, out) {
-    const f = hz(m), stop = t + dur + 1.2;
-    const g = gainNode(0, out);
-    osc('triangle', f, t, stop, g); osc('sine', f * 2, t, stop, gainNode(0.15, g));
-    env(g, t, 0.004, v, 0.6, 0.0, t + dur, 0.6);
-  },
-  glock(t, m, dur, v, out, wave = false) {
-    const f = hz(m), stop = t + 2;
-    let dest = out;
-    if (wave) {
-      // 水波般的顫音：串一個被低頻振盪器輕輕搖晃的音量節點
-      dest = gainNode(0.75, out);
-      const l = ctx.createOscillator(), depth = gainNode(0.25, dest.gain);
-      l.frequency.value = 6.5; l.connect(depth); l.start(t); l.stop(stop);
-    }
-    const g = gainNode(0, dest);
-    osc('sine', f, t, stop, g);
-    const p2 = gainNode(0, g); osc('sine', f * 2.76, t, stop, p2);
-    p2.gain.setValueAtTime(0.35, t); p2.gain.setTargetAtTime(0, t, 0.12);
-    const p3 = gainNode(0, g); osc('sine', f * 5.4, t, stop, p3);
-    p3.gain.setValueAtTime(0.12, t); p3.gain.setTargetAtTime(0, t, 0.05);
-    env(g, t, 0.002, v, 0.55, 0.0, t + Math.max(dur, 0.6), 0.5);
-  },
-  glockWave(t, m, dur, v, out) { VOICES.glock(t, m, dur, v, out, true); },
-  bell(t, m, dur, v, out) {
-    const f = hz(m), stop = t + 3;
-    const g = gainNode(0, out);
-    osc('sine', f, t, stop, g); osc('sine', f * 3, t, stop, gainNode(0.08, g));
-    env(g, t, 0.003, v, 1.1, 0.0, t + Math.max(dur, 1), 1);
-  },
-  flute(t, m, dur, v, out) {
-    const f = hz(m), tOff = t + dur * 0.9, stop = tOff + 0.5;
-    const g = gainNode(0, out);
-    const a = osc('sine', f, t, stop, g);
-    osc('triangle', f, t, stop, gainNode(0.25, g));
-    vibrato(a.detune, t, stop, 5, 10, 0.15);
-    env(g, t, 0.04, v, 0.4, 0.75, tOff, 0.15);
-  },
-  shamisen(t, m, dur, v, out) {
-    const f = hz(m), stop = t + 0.9;
-    const g = gainNode(0, out), bp = ctx.createBiquadFilter();
-    bp.type = 'bandpass'; bp.frequency.value = Math.min(f * 3, 4000); bp.Q.value = 0.9; bp.connect(g);
-    const a = osc('sawtooth', f * 1.03, t, stop, bp);
-    a.frequency.setTargetAtTime(f, t, 0.012);
-    osc('square', f, t, stop, gainNode(0.3, bp));
-    env(g, t, 0.002, v * 1.4, 0.13, 0.0, t + Math.min(dur, 0.6), 0.1);
-    noiseHit(t, v * 0.5, 3000, 0.015, g);   // 撥子的「喀」
-  },
-  taiko(t, m, dur, v, out) {
-    const g = gainNode(0, out);
-    const o = osc('sine', 110, t, t + 0.6, g);
-    o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.25);
-    env(g, t, 0.003, v, 0.18, 0.0, t + 0.4, 0.2);
-    noiseHit(t, v * 0.3, 800, 0.03, out);
-  },
-  timpani(t, m, dur, v, out) {
-    const f = hz(m), g = gainNode(0, out);
-    const o = osc('sine', f * 1.05, t, t + 1.4, g); o.frequency.setTargetAtTime(f, t, 0.03);
-    osc('triangle', f * 1.5, t, t + 1.4, gainNode(0.15, g));
-    env(g, t, 0.005, v, 0.45, 0.0, t + 1, 0.4);
+    const g = gainNode(0, out), filt = lp(420, 0.3, g);
+    osc('sine', f, t, stop, filt); osc('triangle', f, t, stop, gainNode(0.35, filt));
+    env(g, t, 0.025, v, 0.7, 0.5, tOff, 0.3);
   },
   kick(t, m, dur, v, out) {
     const g = gainNode(0, out);
-    const o = osc('sine', 150, t, t + 0.4, g);
-    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
-    env(g, t, 0.002, v, 0.11, 0.0, t + 0.25, 0.1);
+    const o = osc('sine', 110, t, t + 0.5, g);
+    o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.14);
+    env(g, t, 0.008, v, 0.12, 0.0, t + 0.28, 0.14);
   },
-  snare(t, m, dur, v, out) {
-    noiseHit(t, v, 1800, 0.06, out, 'bandpass');
-    const g = gainNode(0, out); osc('triangle', 190, t, t + 0.15, g); env(g, t, 0.002, v * 0.8, 0.04, 0, t + 0.08, 0.04);
+  boom(t, m, dur, v, out) {
+    const g = gainNode(0, out);
+    const o = osc('sine', 90, t, t + 0.9, g);
+    o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(46, t + 0.3);
+    env(g, t, 0.015, v, 0.25, 0.0, t + 0.5, 0.3);
   },
-  hat(t, m, dur, v, out) { noiseHit(t, v, 9000, 0.018, out, 'highpass'); },
-  synthbass(t, m, dur, v, out) {
-    const f = hz(m), tOff = t + dur * 0.9, stop = tOff + 0.3;
-    const g = gainNode(0, out), filt = lp(900, 4, g);
-    filt.frequency.setValueAtTime(1600, t); filt.frequency.setTargetAtTime(350, t, 0.06);
-    osc('sawtooth', f, t, stop, filt); osc('square', f / 2, t, stop, gainNode(0.4, filt));
-    env(g, t, 0.006, v, 0.3, 0.6, tOff, 0.12);
-  },
-  lead(t, m, dur, v, out) {
-    const f = hz(m), tOff = t + dur * 0.9, stop = tOff + 0.5;
-    const g = gainNode(0, out), filt = lp(3200, 1, g);
-    const a = osc('square', f, t, stop, filt); osc('sawtooth', f, t, stop, gainNode(0.5, filt), 9);
-    vibrato(a.detune, t, stop, 5.5, 10, 0.2);
-    env(g, t, 0.008, v, 0.3, 0.7, tOff, 0.2);
-  },
-  shaker(t, m, dur, v, out) { noiseHit(t, v, 7000, 0.035, out, 'highpass'); },
-  snap(t, m, dur, v, out) { noiseHit(t, v, 2200, 0.05, out, 'bandpass'); },
+  brush(t, m, dur, v, out) { noiseHit(t, v, 1500, 0.045, lp(3200, 0.3, out), 'bandpass'); },
+  tick(t, m, dur, v, out) { noiseHit(t, v, 4200, 0.012, lp(6000, 0.3, out), 'bandpass'); },
 };
 
 function noiseHit(t, v, freq, tau, dest, type = 'highpass') {
@@ -558,7 +452,7 @@ class SynthPlayer {
   startNoiseBed() {
     // 遠遠的人聲：濾過的白噪音，帶一點起伏
     const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = 0.7;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 600; bp.Q.value = 0.7;
     const g = ctx.createGain(); g.gain.value = this.def.noise;
     const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 0.23; lg.gain.value = this.def.noise * 0.5;
     l.connect(lg); lg.connect(g.gain);
@@ -574,12 +468,12 @@ class SynthPlayer {
     this.out.gain.setValueAtTime(this.out.gain.value, now);
     this.out.gain.linearRampToValueAtTime(level, now + sec);
   }
-  tick() {
+  tick(ahead = LOOKAHEAD) {
     if (this.stopped) return;
     const { events, loopBeats, spb } = this.def;
-    const horizon = ctx.currentTime + LOOKAHEAD;
+    const horizon = ctx.currentTime + ahead;
     let guard = 0;
-    while (guard++ < 2000) {
+    while (guard++ < 20000) {
       const ev = events[this.cursor];
       const t = this.loopStart + ev.beat * spb;
       if (t > horizon) break;
@@ -651,6 +545,21 @@ function makeImpulse(seconds = 2.6, decay = 2.8) {
   return buf;
 }
 
+function buildGraph() {
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.ratio.value = 3; comp.connect(ctx.destination);
+    master = gainNode(0.9, comp);
+    const soften = lp(4500, 0.2, gainNode(0.85, master));
+    musicBus = gainNode(0, soften);
+    sfxBus = gainNode(0, master);
+    reverbIn = ctx.createGain();
+    reverb = ctx.createConvolver(); reverb.buffer = makeImpulse();
+    reverbIn.connect(reverb); reverb.connect(gainNode(0.9, musicBus));
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const nd = noiseBuf.getChannelData(0);
+    for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+}
+
 function applyVolumes() {
   if (!ctx) return;
   const now = ctx.currentTime;
@@ -672,17 +581,7 @@ window.GameAudio = {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     ctx = new AC();
-    const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -14; comp.ratio.value = 3; comp.connect(ctx.destination);
-    master = gainNode(0.9, comp);
-    musicBus = gainNode(0, master);
-    sfxBus = gainNode(0, master);
-    reverbIn = ctx.createGain();
-    reverb = ctx.createConvolver(); reverb.buffer = makeImpulse();
-    reverbIn.connect(reverb); reverb.connect(gainNode(0.9, musicBus));
-    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-    const nd = noiseBuf.getChannelData(0);
-    for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    buildGraph();
     applyVolumes();
     tickTimer = setInterval(() => { for (const p of players) p.tick(); }, TICK_MS);
     document.addEventListener('visibilitychange', () => {
@@ -737,9 +636,18 @@ window.GameAudio = {
       const g = ctx.createGain(); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + len * 0.35); g.gain.linearRampToValueAtTime(0, at + len);
       src.connect(f); f.connect(g); g.connect(out); src.start(at, Math.random()); src.stop(at + len + 0.05);
     };
+    // 一個柔和的敲擊音：基音加一點很快消失的泛音
+    const soft = (at, f, v, tail) => {
+      const g = gainNode(0, out);
+      osc('sine', f, at, at + tail * 4, g);
+      const hi = gainNode(0, g); osc('sine', f * 3.9, at, at + tail * 4, hi);
+      hi.gain.setValueAtTime(0.12, at); hi.gain.setTargetAtTime(0, at, 0.012);
+      env(g, at, 0.006, v, tail * 0.6, 0, at + tail * 2, tail);
+    };
     switch (name) {
-      case 'next': tone('sine', 680, 330, t, 0.06, 0.09); break;
-      case 'press': noiseHit(t, 0.2, 2500, 0.008, out); tone('sine', 520, 780, t, 0.08, 0.14); break;
+      // 點擊音：像輕敲木琴，起音柔、尾音短，音量比其他音效小
+      case 'next': soft(t, 587, 0.068, 0.05); noiseHit(t, 0.04, 1800, 0.005, lp(3000, 0.3, out), 'bandpass'); break;
+      case 'press': soft(t, 523, 0.045, 0.07); soft(t + 0.045, 784, 0.032, 0.11); noiseHit(t, 0.03, 1500, 0.006, lp(2600, 0.3, out), 'bandpass'); break;
       case 'love': [72, 76, 79, 84].forEach((m, i) => tone('triangle', hz(m), 0, t + i * 0.1, 0.35, 0.12)); break;
       case 'buzz': for (const d of [0, 0.22, 0.6, 0.82]) { tone('sawtooth', 92, 88, t + d, 0.15, 0.22); tone('square', 46, 44, t + d, 0.15, 0.1); } break;
       case 'hangup': for (const d of [0, 0.45, 0.9]) tone('sine', 425, 0, t + d, 0.3, 0.16); break;
@@ -767,6 +675,20 @@ window.GameAudio = {
       case 'clear': [72, 76, 79, 84, 79, 88].forEach((m, i) => tone('triangle', hz(m), 0, t + i * 0.13, i === 5 ? 0.7 : 0.15, 0.16)); break;
       default: break;
     }
+  },
+
+  // 測試用：離線算出某首曲子的前幾秒（輸出試聽檔、量音色用）
+  async _render(id, seconds) {
+    const live = [ctx, master, musicBus, sfxBus, reverb, reverbIn, noiseBuf];
+    ctx = new OfflineAudioContext(2, Math.ceil(44100 * seconds), 44100);
+    buildGraph();
+    musicBus.gain.value = 0.7;      // 預設 BGM 音量
+    const p = new SynthPlayer(id);
+    p.out.gain.value = 1;
+    p.tick(seconds);
+    const rendering = ctx.startRendering();
+    [ctx, master, musicBus, sfxBus, reverb, reverbIn, noiseBuf] = live;
+    return rendering;
   },
 
   // 測試用

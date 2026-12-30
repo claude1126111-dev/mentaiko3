@@ -18,7 +18,7 @@ const STAGES = {
   2: { bg: 'stage2', boss: true, waves: [['grunt', 'grunt', 'baton', 'grunt'], ['grunt', 'baton', 'grunt', 'brute', 'grunt'], ['grunt', 'grunt', 'grunt', 'brute', 'grunt', 'grunt']] },
 };
 
-let cv, ctx, tintCv, tintCtx;
+let cv, ctx;
 let G = null;                 // 目前的戰鬥
 let raf = 0;
 const held = { left: false, right: false };
@@ -73,7 +73,7 @@ function stop(result = null) {
 function reset() {
   const st = STAGES[G.n];
   Object.assign(G, {
-    t: 0, mode: 'play', paused: false, bg: st.bg, waves: st.waves, wave: 0, queue: [], spawnT: 0, gap: 1.2, side: 0,
+    t: 0, mode: 'play', buffer: null, paused: false, bg: st.bg, waves: st.waves, wave: 0, queue: [], spawnT: 0, gap: 1.2, side: 0,
     enemies: [], items: [], knives: [], fx: [], texts: [], hitstop: 0, shake: 0, flash: 0, banner: null, ult: null, boss: null, endT: 0, ultCount: 0,
     hint: G.n === 1 ? 5 : 0,
     p: { x: W / 2, z: 0, vz: 0, face: 1, hp: 100, rage: 0, state: 'idle', st: 0, inv: 0, cd: { kick: 0, sweep: 0 }, hit: false, walk: 0 },
@@ -98,22 +98,40 @@ function makeEnemy(kind, side) {
 }
 
 // ── 玩家動作 ──
+// 出招的時間（秒）。命中點之後就能接下一招、跳開或移動
+const MOVE = { kick: { hit: 0.04, end: 0.2 }, sweep: { hit: 0.08, end: 0.3 } };
+const BUFFER = 0.25;   // 按早了先記著，能出手時立刻出
+
 function act(key) {
   if (!G || G.paused || window.App.isPaused() || G.mode !== 'play' || G.ult) return;
+  if (!tryAct(key)) G.buffer = { key, t: BUFFER };
+}
+
+function tryAct(key) {
   const p = G.p;
-  const busy = ['kick', 'sweep', 'hurt'].includes(p.state);
+  const move = MOVE[p.state];
+  const locked = (move && !p.hit) || p.state === 'hurt';
+  if (key === 'ult') {
+    if (p.rage < 100) return true;           // 沒集滿就不用記
+    if (p.z > 0) return false;
+    startUlt();
+    return !!G.ult;
+  }
+  if (locked) return false;
   if (key === 'jump') {
-    if (p.z === 0 && !busy) { p.vz = 660; p.z = 1; p.state = 'jump'; p.hit = false; }
+    if (p.z > 0) return false;
+    p.vz = 660; p.z = 1; p.state = 'jump'; p.hit = false;
   } else if (key === 'kick') {
-    if (p.cd.kick > 0 || p.state === 'hurt') return;
-    p.cd.kick = 0.35; p.hit = false; p.st = 0;
+    if (p.cd.kick > 0) return false;
+    p.cd.kick = p.z > 0 ? 0.35 : 0.26; p.hit = false; p.st = 0;
     p.state = p.z > 0 ? 'jumpkick' : 'kick';
     sfx('whiff');
   } else if (key === 'sweep') {
-    if (p.cd.sweep > 0 || p.z > 0 || p.state === 'hurt') return;
-    p.cd.sweep = 0.8; p.hit = false; p.st = 0; p.state = 'sweep';
+    if (p.cd.sweep > 0 || p.z > 0) return false;
+    p.cd.sweep = 0.7; p.hit = false; p.st = 0; p.state = 'sweep';
     sfx('sweep');
-  } else if (key === 'ult') startUlt();
+  }
+  return true;
 }
 
 const targets = () => G.enemies.filter((e) => e.state !== 'ko' && e.state !== 'flip' && e.x > -5 && e.x < W + 5);
@@ -137,7 +155,7 @@ function hitEnemy(e, dmg, type) {
   e.flash = 0.12;
   addText(String(dmg), e.x + rand(-10, 10), GROUND - e.z - H * TYPES[e.kind].height - 6, '#FFE08A');
   burst(e.x - p.face * 14, GROUND - e.z - 70, '#fff', 7);
-  G.hitstop = 0.06;
+  G.hitstop = e.hp <= 0 ? 0.05 : 0.03;
   sfx('hit');
   p.rage = Math.min(100, p.rage + 10 * (easy() ? 2 : 1));
   if (e.hp <= 0) return kill(e);
@@ -145,7 +163,7 @@ function hitEnemy(e, dmg, type) {
     if (!['windupSpin', 'spin'].includes(e.state)) { e.state = 'hurt'; e.st = 0; e.hurtFor = 0.2; e.x = clamp(e.x + p.face * 12, 40, W - 40); }
     return;
   }
-  e.x += p.face * (e.kind === 'brute' ? 8 : 22);
+  e.push = p.face * (e.kind === 'brute' ? 90 : 240);   // 約滑出 8／22 px
   if (type === 'sweep' && e.kind !== 'brute') { e.state = 'down'; e.st = 0; }
   else if (e.kind === 'brute') {
     if (!['windup', 'charge'].includes(e.state)) { e.state = 'hurt'; e.st = 0; e.hurtFor = type === 'sweep' ? 0.5 : 0.18; }
@@ -165,7 +183,7 @@ function hurtPlayer(dmg) {
   p.hp = Math.max(0, p.hp - dmg);
   p.rage = Math.min(100, p.rage + 5 * (easy() ? 2 : 1));
   p.inv = 0.6; p.state = 'hurt'; p.st = 0; p.vz = Math.min(p.vz, 0);
-  G.hitstop = 0.06; G.shake = 0.15;
+  G.hitstop = 0.03; G.shake = 0.15;
   addText(String(dmg), p.x, GROUND - 160, '#ff8a9a');
   sfx('hurt');
   if (p.hp <= 0) { G.mode = 'dead'; G.endT = 0; p.state = 'ko'; p.z = 0; }
@@ -219,7 +237,12 @@ function updateEnemy(e, dt) {
   e.st += dt;
   e.flash = Math.max(0, e.flash - dt);
   if (e.state === 'ko') { if (e.st > 0.5) e.alpha = Math.max(0, 1 - (e.st - 0.5) / 0.6); return; }
-  if (e.state === 'grabbed') return;
+  if (e.state === 'grabbed') { e.push = 0; return; }
+  if (e.push) {
+    e.x += e.push * dt;
+    e.push *= Math.exp(-dt * 11);
+    if (Math.abs(e.push) < 8) e.push = 0;
+  }
   if (e.x > 30 && e.x < W - 30) e.entered = true;
   const dx = p.x - e.x, dist = Math.abs(dx);
   const haste = e.kind === 'yigen' && e.enraged ? 1.2 : 1;
@@ -358,27 +381,38 @@ function update(dt) {
   p.cd.kick = Math.max(0, p.cd.kick - dt);
   p.cd.sweep = Math.max(0, p.cd.sweep - dt);
 
+  if (G.buffer) {
+    G.buffer.t -= dt;
+    if (G.buffer.t <= 0 || (!G.ult && tryAct(G.buffer.key))) G.buffer = null;
+  }
   if (G.ult) updateUlt(dt);
   else {
     p.st += dt;
     const dir = (held.right ? 1 : 0) - (held.left ? 1 : 0);
-    if (p.state !== 'hurt' && p.state !== 'sweep' && !(p.state === 'kick')) {
-      if (dir) { p.face = dir; p.x += dir * 215 * dt; p.walk += dt; }
-      if (p.z === 0 && !['kick', 'jumpkick'].includes(p.state)) p.state = dir ? 'walk' : 'idle';
+    const move = MOVE[p.state];
+    if (p.state !== 'hurt') {
+      // 揮招還沒打到之前只能慢慢挪、不能轉身，打到之後就自由了
+      const free = !move || p.hit;
+      if (dir) {
+        if (free) p.face = dir;
+        p.x += dir * 225 * (free ? 1 : 0.45) * dt; p.walk += dt;
+        if (move && p.hit && p.z === 0 && p.st > 0.1) p.state = 'walk';
+      }
+      if (p.z === 0 && !MOVE[p.state] && p.state !== 'jumpkick') p.state = dir ? 'walk' : 'idle';
     }
     if (p.z > 0 || p.vz > 0) {
       p.z += p.vz * dt; p.vz -= 1800 * dt;
       if (p.z <= 0) { p.z = 0; p.vz = 0; if (p.state !== 'hurt') p.state = 'idle'; }
     }
     if (p.state === 'kick') {
-      if (!p.hit && p.st > 0.07) { p.hit = true; const e = inFront(96)[0]; if (e) hitEnemy(e, 10, 'kick'); }
-      if (p.st > 0.28) p.state = 'idle';
+      if (!p.hit && p.st > MOVE.kick.hit) { p.hit = true; const e = inFront(100)[0]; if (e) hitEnemy(e, 10, 'kick'); }
+      if (p.st > MOVE.kick.end) p.state = 'idle';
     } else if (p.state === 'jumpkick') {
       if (!p.hit) { const e = inFront(90)[0]; if (e) { p.hit = true; hitEnemy(e, 12, 'jumpkick'); } }
     } else if (p.state === 'sweep') {
-      if (!p.hit && p.st > 0.12) { p.hit = true; inFront(112).slice(0, 2).forEach((e) => hitEnemy(e, 8, 'sweep')); }
-      if (p.st > 0.42) p.state = 'idle';
-    } else if (p.state === 'hurt' && p.st > 0.25) p.state = p.z > 0 ? 'jump' : 'idle';
+      if (!p.hit && p.st > MOVE.sweep.hit) { p.hit = true; inFront(116).slice(0, 2).forEach((e) => hitEnemy(e, 8, 'sweep')); }
+      if (p.st > MOVE.sweep.end) p.state = 'idle';
+    } else if (p.state === 'hurt' && p.st > 0.14) p.state = p.z > 0 ? 'jump' : 'idle';
     p.x = clamp(p.x, 30, W - 30);
   }
 
@@ -478,24 +512,32 @@ function resize() {
 
 // 腳底中心對齊 (x, footY)
 function sprite(path, x, footY, scale, { face = 1, sx = 1, sy = 1, rot = 0, alpha = 1, tint = null, tintA = 0.85 } = {}) {
-  let im = img(path);
+  const im = img(path);
   if (!im) return;
   const w = im.naturalWidth, h = im.naturalHeight;
-  if (tint) {
-    tintCv.width = w; tintCv.height = h;
-    tintCtx.drawImage(im, 0, 0);
-    tintCtx.globalCompositeOperation = 'source-atop';
-    tintCtx.globalAlpha = tintA; tintCtx.fillStyle = tint; tintCtx.fillRect(0, 0, w, h);
-    tintCtx.globalAlpha = 1; tintCtx.globalCompositeOperation = 'source-over';
-    im = tintCv;
-  }
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.translate(x, footY - (rot ? (h * scale) / 2 : 0));
   ctx.rotate(rot);
   ctx.scale(face * scale * sx, scale * sy);
-  ctx.drawImage(im, -w / 2, rot ? -h / 2 : -h);
+  const dy = rot ? -h / 2 : -h;
+  ctx.drawImage(im, -w / 2, dy);
+  if (tint) { ctx.globalAlpha = alpha * tintA; ctx.drawImage(silhouette(path, tint), -w / 2, dy); }
   ctx.restore();
+}
+const silhouettes = new Map();
+function silhouette(path, color) {
+  const key = color + path;
+  let c = silhouettes.get(key);
+  if (!c) {
+    const im = img(path);
+    c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const g = c.getContext('2d');
+    g.drawImage(im, 0, 0);
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height);
+    silhouettes.set(key, c);
+  }
+  return c;
 }
 function shadow(x, z, w) {
   ctx.fillStyle = `rgba(0,0,0,${Math.max(0.12, 0.38 - z / 500)})`;
@@ -667,7 +709,6 @@ function setPaused(on) {
 
 function init() {
   cv = $('#fight-canvas'); ctx = cv.getContext('2d');
-  tintCv = document.createElement('canvas'); tintCtx = tintCv.getContext('2d');
   window.addEventListener('resize', () => G && resize());
   for (const b of document.querySelectorAll('.pad button')) {
     const key = b.dataset.key;
@@ -704,7 +745,7 @@ window.Fight = {
   // 測試用的唯讀快照
   peek: () => G && ({
     n: G.n, mode: G.mode, wave: G.wave, bg: G.bg, paused: G.paused, ults: G.ultCount, ult: !!G.ult, ultT: G.ult ? G.ult.t : 0, retried: G.retried,
-    p: { x: G.p.x, hp: G.p.hp, rage: G.p.rage, z: G.p.z, face: G.p.face },
+    p: { x: G.p.x, hp: G.p.hp, rage: G.p.rage, z: G.p.z, face: G.p.face, state: G.p.state },
     enemies: G.enemies.filter((e) => e.state !== 'ko').map((e) => ({ kind: e.kind, x: e.x, state: e.state, hp: e.hp })),
     knives: G.knives.map((k) => ({ x: k.x, vx: k.vx })),
   }),

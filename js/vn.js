@@ -196,6 +196,7 @@ function popLove(n) {
 
 function setCall(on) {
   S.call = on;
+  $('#screen-play').classList.toggle('calling', on);   // 視訊時選項往下放，不擋臉
   const call = $('#call');
   if (on) {
     $('#call-bg').src = A.backgrounds.rooftop_night;
