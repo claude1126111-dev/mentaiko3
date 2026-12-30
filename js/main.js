@@ -253,20 +253,25 @@ function preload() {
     const tick = () => {
       done++;
       $('#load-fill').style.width = `${(done / paths.length) * 100}%`;
-      $('#load-text').textContent = `讀取中… ${done} / ${paths.length}`;
+      $('#load-text').textContent = `讀取中… ${Math.round((done / paths.length) * 100)}%`;
       if (done === paths.length) resolve(failed);
     };
-    for (const p of paths) {
+    // 手機網路不穩時偶爾會有幾張下載失敗：一次只抓 8 張，失敗的隔一下再試，試 4 次都不行才算缺檔
+    let next = 0;
+    const load = (p, attempt) => {
       const im = new Image();
-      im.onload = () => { images.set(p, im); tick(); };
+      im.onload = () => { images.set(p, im); tick(); more(); };
       im.onerror = () => {
+        if (attempt < 4) { setTimeout(() => load(p, attempt + 1), 700 * attempt); return; }
         console.error(`找不到素材：${p}（${im.src}）`);
         failed.push(p);
         $('#load-errors').append(el('li', { textContent: `找不到素材：${p}` }));
-        tick();
+        tick(); more();
       };
       im.src = p;
-    }
+    };
+    const more = () => { if (next < paths.length) load(paths[next++], 1); };
+    for (let k = 0; k < 8; k++) more();
   });
 }
 

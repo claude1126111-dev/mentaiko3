@@ -501,7 +501,10 @@ function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = Math.max(1, Math.round((r.width || W) * dpr));
   cv.height = Math.max(1, Math.round((r.height || H) * dpr));
+  // 瀏海高度（從右上角按鈕的位置反推），血條要往下讓開
+  safeTop = Math.max(0, (parseFloat(getComputedStyle($('.fight-top')).top) || 10) - 10) * dpr;
 }
+let safeTop = 0;
 
 // 腳底中心對齊 (x, footY)
 function sprite(path, x, footY, scale, { face = 1, sx = 1, sy = 1, rot = 0, alpha = 1, tint = null, tintA = 0.85 } = {}) {
@@ -643,13 +646,22 @@ function drawUltCard() {
 }
 
 function draw() {
-  const k = cv.width / W, ky = cv.height / H;
-  ctx.setTransform(k, 0, 0, ky, 0, 0);
+  const k = cv.width / W;
+  // 螢幕比 9:16 長時：地面維持在畫面八成高，背景等比例鋪滿
+  const tall = cv.height / k > H * 1.03;
+  const ky = tall ? k : cv.height / H;
+  const oy = tall ? (cv.height - H * k) * 0.8 : 0;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (tall) {
+    const bh = cv.height + 16 * k, bw = bh * W / H;
+    ctx.drawImage(img(F.backgrounds[G.bg]), (cv.width - bw) / 2, -8 * k, bw, bh);
+  }
+  ctx.setTransform(k, 0, 0, ky, 0, oy);
   if (G.shake > 0) ctx.translate(rand(-7, 7), rand(-6, 6));
-  ctx.drawImage(img(F.backgrounds[G.bg]), -8, -8, W + 16, H + 16);
+  if (!tall) ctx.drawImage(img(F.backgrounds[G.bg]), -8, -8, W + 16, H + 16);
   const u = G.ult;
   if (u && !u.slammed) {
-    ctx.fillStyle = 'rgba(10,0,12,.55)'; ctx.fillRect(-8, -8, W + 16, H + 16);
+    ctx.fillStyle = 'rgba(10,0,12,.55)'; ctx.fillRect(-8, -8 - oy / ky, W + 16, cv.height / ky + 16);
     ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2;
     for (let i = 0; i < 44; i++) {
       const a = (i / 44) * Math.PI * 2 + Math.sin(i * 7 + u.t * 30) * 0.06, r = 200 + ((i * 53) % 90);
@@ -678,10 +690,12 @@ function draw() {
   }
   ctx.globalAlpha = 1;
   for (const t of G.texts) label(t.text, t.x, t.y, t.size, t.color, '#2a0c14');
-  ctx.setTransform(k, 0, 0, ky, 0, 0);
+  ctx.setTransform(k, 0, 0, ky, 0, safeTop);
   drawHud();
+  ctx.setTransform(k, 0, 0, ky, 0, oy);
   drawUltCard();
-  if (G.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${G.flash})`; ctx.fillRect(0, 0, W, H); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (G.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${G.flash})`; ctx.fillRect(0, 0, cv.width, cv.height); }
   const ub = $('.pad [data-key="ult"]');
   ub.classList.toggle('ready', G.p.rage >= 100);
 }

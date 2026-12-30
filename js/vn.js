@@ -73,7 +73,7 @@ const BODY = {
 function sizeSlot(el, who) {
   const [cm, scale] = BODY[who] || [168, 1];
   el.style.setProperty('--s', scale);
-  el.style.setProperty('--head', `${71.5 + (cm - 168) * 0.6}cqh`);
+  el.style.setProperty('--head', `calc(var(--u) * ${71.5 + (cm - 168) * 0.6})`);
 }
 
 function renderStage(speaker) {
