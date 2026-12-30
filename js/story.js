@@ -43,7 +43,7 @@ window.STORY = {
      "type": "line",
      "who": "語柔",
      "expr": "開心",
-     "text": "玲玲最好了！"
+     "text": "Teerak 最好了！"
     },
     {
      "type": "narration",
@@ -531,7 +531,7 @@ window.STORY = {
       },
       {
        "key": "B",
-       "text": "想讓氣氛輕鬆一點：「玲玲吃醋的樣子好可愛喔～」",
+       "text": "想讓氣氛輕鬆一點：「Teerak 吃醋的樣子好可愛喔～」",
        "score": 1,
        "start": 24
       }
@@ -582,7 +582,7 @@ window.STORY = {
      "type": "line",
      "who": "玲玲",
      "expr": "吃醋",
-     "text": "語柔，我不是不相信你。"
+     "text": "Teerak，我不是不相信你。"
     },
     {
      "type": "line",
@@ -745,7 +745,7 @@ window.STORY = {
      "type": "line",
      "who": "語柔",
      "expr": "開心",
-     "text": "玲玲！你在哪——"
+     "text": "Teerak！你在哪——"
     },
     {
      "type": "line",
@@ -762,7 +762,7 @@ window.STORY = {
      "type": "line",
      "who": "玲玲",
      "expr": "受傷",
-     "text": "語柔……別來。"
+     "text": "Teerak……別來。"
     },
     {
      "type": "line",
@@ -789,7 +789,7 @@ window.STORY = {
      "options": [
       {
        "key": "A",
-       "text": "「玲玲，等我。這次換我保護你。」",
+       "text": "「Teerak，等我。這次換我保護你。」",
        "score": 2,
        "start": 22
       },
@@ -1585,7 +1585,7 @@ window.STORY = {
      "type": "line",
      "who": "玲玲",
      "expr": "害羞",
-     "text": "語柔。那天晚上……對不起。"
+     "text": "Teerak。那天晚上……對不起。"
     },
     {
      "type": "line",
@@ -1739,7 +1739,7 @@ window.STORY = {
      "type": "line",
      "who": "語柔",
      "expr": "開心",
-     "text": "……玲玲最好了！"
+     "text": "……Teerak 最好了！"
     },
     {
      "type": "narration",
@@ -1750,7 +1750,7 @@ window.STORY = {
      "type": "line",
      "who": "玲玲",
      "expr": "溫柔",
-     "text": "語柔。"
+     "text": "Teerak。"
     },
     {
      "type": "line",
@@ -1780,7 +1780,7 @@ window.STORY = {
      "type": "line",
      "who": "語柔",
      "expr": "開心",
-     "text": "……是女朋友！"
+     "text": "……也是你的女朋友！"
     }
    ]
   }

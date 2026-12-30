@@ -125,7 +125,8 @@ img { -webkit-user-drag: none; }
 #dialog.show { opacity: 1; visibility: visible; transition: opacity .25s; }
 #nameplate { position: absolute; left: 14px; top: -17px; padding: 3px 18px; border-radius: 999px; background: var(--dlg-plate); color: #fff; font-weight: 700; font-size: 17px; letter-spacing: .1em; border: 2px solid var(--cream); }
 #nameplate:empty { display: none; }
-#text { font-size: clamp(18px, 4.9cqw, 20px); line-height: 1.65; height: 100%; overflow-y: auto; }
+/* 右側留白：旁白是斜體，字會往右斜出去，貼齊邊緣會被捲動框切掉 */
+#text { font-size: clamp(18px, 4.9cqw, 20px); line-height: 1.65; height: 100%; overflow-y: auto; padding-right: .4em; margin-right: -.2em; }
 #dialog.narration #text { font-style: italic; color: #75686b; }
 #dialog.radio { background: repeating-linear-gradient(0deg, rgba(235, 245, 240, .95) 0 2px, rgba(222, 234, 229, .95) 2px 4px); border-color: #7fa59a; }
 #dialog.radio #nameplate { background: #5c857a; }
