@@ -51,7 +51,7 @@ img { -webkit-user-drag: none; }
 #screen-title.started .title-shade { opacity: 1; }
 #tap-start { position: absolute; inset: 0; background: none; border: 0; cursor: pointer; }
 #screen-title.started #tap-start { display: none; }
-#secret { position: absolute; left: 0; top: 0; width: 64px; height: 64px; background: none; border: 0; z-index: 3; }
+#secret { position: absolute; right: 0; top: 0; width: 64px; height: 64px; background: none; border: 0; z-index: 3; }
 .title-menu { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 1.3cqh; padding: 2.4cqh 14cqw 3cqh;
   background: linear-gradient(rgba(74, 59, 54, .55), rgba(40, 24, 28, .9)); border-radius: 28px 28px 0 0; border-top: 2px solid var(--gold);
   transform: translateY(105%); visibility: hidden; transition: transform .55s cubic-bezier(.2, .9, .3, 1), visibility 0s .55s; }
@@ -104,7 +104,7 @@ img { -webkit-user-drag: none; }
 @keyframes lines { 0% { opacity: 0; background-position: 0 0; } 30%, 70% { opacity: 1; } 100% { opacity: 0; background-position: 0 60px; } }
 
 /* --head 是頭頂高度、--s 是倍率（由 vn.js 依身高設定）；底部切口藏在對話框後面 */
-.slot { --s: 1; --head: calc(var(--u) * 71.5); position: absolute; bottom: calc(var(--head) - var(--u) * 46 * var(--s) + var(--shift)); height: calc(var(--u) * 46 * var(--s)); aspect-ratio: 332 / 436; left: 50%; translate: -50% 0; transition: left .35s, opacity .2s; opacity: 0; pointer-events: none; }
+.slot { --s: 1; --head: 71.5cqh; position: absolute; bottom: calc(var(--head) - 46cqh * var(--s)); height: calc(46cqh * var(--s)); aspect-ratio: 332 / 436; left: 50%; translate: -50% 0; transition: left .35s, opacity .2s; opacity: 0; pointer-events: none; }
 .slot.show { opacity: 1; }
 .slot.speaking { z-index: 2; }
 .slot .inner { position: absolute; inset: 0; transform-origin: 50% 100%; transition: transform .2s, filter .2s; }
@@ -263,33 +263,3 @@ img { -webkit-user-drag: none; }
 .log-line b { color: var(--pink-deep); margin-right: 6px; }
 #toast { position: absolute; left: 50%; bottom: 20cqh; translate: -50% 0; z-index: 60; background: rgba(40, 24, 28, .92); color: #fff; padding: 8px 18px; border-radius: 999px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .3s; }
 #toast.on { opacity: 1; }
-
-/* ── 版面單位：--u 是「9:16 畫面高度的 1%」；一般情況就等於 1cqh ── */
-#game { --u: 1cqh; --shift: 0px; }
-
-/* ── 從主畫面以 App 開啟（iPhone 全螢幕） ── */
-.standalone { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); }
-@media (max-aspect-ratio: 9/16) {
-  .standalone #game { left: 0; top: 0; transform: none; width: 100vw; height: 100vh;
-    --u: min(1cqh, 1.7778cqw); --shift: calc(var(--sab) + var(--u) * 27.3 - 27.3cqh); }
-  .standalone #title-img { top: var(--sat); height: calc(100% - var(--sat)); object-fit: contain; object-position: center top; }
-  .standalone #screen-title { background: linear-gradient(rgba(12, 10, 20, .35), rgba(12, 10, 20, .35)), url(../assets/ui/title_blur.jpg) center / cover; }
-  .standalone #title-img { -webkit-mask-image: linear-gradient(transparent, #000 4%, #000 94%, transparent); mask-image: linear-gradient(transparent, #000 4%, #000 94%, transparent); }
-}
-.standalone #dialog { bottom: calc(1.2cqh + var(--sab)); height: calc(var(--u) * 27.3); }
-.standalone #screen-play.choosing #dialog { height: calc(var(--u) * 40); }
-.standalone #screen-play.choosing #sprites { translate: 0 calc(var(--u) * -15); }
-.standalone #choices { bottom: calc(2.8cqh + var(--sab)); }
-.standalone .phone { top: calc(8.5cqh + var(--sat)); height: calc(54cqh - var(--sat) / 2); }
-.standalone #screen-play.choosing .phone { height: calc(48cqh - var(--sat)); }
-.standalone #hud, .standalone .fight-top { top: calc(10px + var(--sat)); }
-.standalone #mode-tag { top: calc(58px + var(--sat)); }
-.standalone #pov-tag { top: calc(60px + var(--sat)); }
-.standalone #secret { top: var(--sat); }
-#secret { left: auto; right: 0; }
-.standalone .pad { bottom: calc(8px + var(--sab)); }
-.standalone .sub header { padding-top: calc(12px + var(--sat)); }
-.standalone .sub-body { top: calc(70px + var(--sat)); padding-bottom: calc(24px + var(--sab)); }
-.standalone .title-menu { padding-bottom: calc(3cqh + var(--sab)); }
-.standalone .end-title { top: calc(7cqh + var(--sat) / 2); }
-.standalone #asset-error { padding-top: calc(8px + var(--sat)); }
