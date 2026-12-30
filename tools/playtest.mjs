@@ -41,7 +41,7 @@ const info = (page) => page.evaluate(() => {
     screen: document.querySelector('.screen.active')?.id, ch: s?.ch, i: s?.i, aff: s?.aff, bg: s?.bg, bgm: s?.bgm, call: s?.call, outfit: s?.outfit, pov: s?.pov,
     type: e?.type, kind: e?.kind, who: e?.who, waiting: window.VN.waiting, choices: on('#choices'), cg: on('#cg-view'),
     result: document.querySelector('#ending').classList.contains('result'), playing: window.GameAudio.currentId,
-    text: document.querySelector('#text').textContent,
+    text: (document.querySelector('#text .typed') || document.querySelector('#text')).textContent,
   };
 });
 
@@ -79,7 +79,6 @@ const installBot = (page) => page.evaluate(() => {
     const dx = e.x - p.x;
     if (p.rage >= 100) return key('keydown', 'l');
     if (Math.abs(dx) > 78 || Math.sign(dx) !== p.face) { key('keydown', dx > 0 ? 'd' : 'a'); if (Math.abs(dx) > 78) return; }
-    if (list.filter((x) => Math.abs(x.x - p.x) < 100).length > 1) key('keydown', 'k');
     key('keydown', 'j');
   }, 90);
 });
@@ -263,7 +262,7 @@ async function extras() {
   check(await page.evaluate(() => JSON.parse(localStorage.getItem('mentaiko3_settings')).bgm === 0.3), 'BGM 滑桿寫入設定');
   await page.click('.modal-box .btn:has-text("關閉")');
   await page.click('[data-act="new"]');
-  await page.waitForFunction(() => document.querySelector('#text').textContent.length > 2);
+  await page.waitForFunction(() => (document.querySelector('#text .typed') || document.querySelector('#text')).textContent.length > 2);
   const a = await info(page);
   await page.click('#dialog'); await sleep(250);
   const b = await info(page);

@@ -138,8 +138,14 @@ async function type(el, text, doneEl, id) {
   if (speed) {
     let skip = false;
     typing = () => { skip = true; };
+    // 整句一開始就排好版，還沒打到的字只是隱形：換行、左右對齊時字不會跳動
+    const shown = document.createElement('span'), rest = document.createElement('span');
+    shown.className = 'typed'; rest.className = 'untyped';
+    rest.textContent = text;
+    el.replaceChildren(shown, rest);
     for (let i = 1; i <= text.length && !skip; i++) {
-      el.textContent = text.slice(0, i);
+      shown.textContent = text.slice(0, i);
+      rest.textContent = text.slice(i);
       await sleep(speed, id);
     }
     typing = null;
@@ -330,9 +336,11 @@ async function choose(e, id) {
       box.appendChild(b);
     }
     box.classList.add('show');
+    $('#screen-play').classList.add('choosing');
   });
   alive(id);
   box.classList.remove('show');
+  $('#screen-play').classList.remove('choosing');
   window.GameAudio.sfx('press');
   log.push({ who: '選擇', text: pick.text });
   S.aff += pick.score;
@@ -552,6 +560,7 @@ async function ending(id) {
 // ── 對外 ──
 function resetView() {
   setMode(''); typing = null; waiter = null;
+  $('#screen-play').classList.remove('choosing');
   for (const s of ['#chapter-card', '#pov', '#bigcard', '#cg-view', '#choices', '#chat']) $(s).classList.remove('on', 'show');
   $('#ending').className = '';
   $('#black').className = '';

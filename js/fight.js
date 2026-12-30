@@ -99,7 +99,7 @@ function makeEnemy(kind, side) {
 
 // ── 玩家動作 ──
 // 出招的時間（秒）。命中點之後就能接下一招、跳開或移動
-const MOVE = { kick: { hit: 0.04, end: 0.2 }, sweep: { hit: 0.08, end: 0.3 } };
+const MOVE = { kick: { hit: 0.04, end: 0.2 } };
 const BUFFER = 0.25;   // 按早了先記著，能出手時立刻出
 
 function act(key) {
@@ -126,10 +126,6 @@ function tryAct(key) {
     p.cd.kick = p.z > 0 ? 0.35 : 0.26; p.hit = false; p.st = 0;
     p.state = p.z > 0 ? 'jumpkick' : 'kick';
     sfx('whiff');
-  } else if (key === 'sweep') {
-    if (p.cd.sweep > 0 || p.z > 0) return false;
-    p.cd.sweep = 0.7; p.hit = false; p.st = 0; p.state = 'sweep';
-    sfx('sweep');
   }
   return true;
 }
@@ -409,9 +405,6 @@ function update(dt) {
       if (p.st > MOVE.kick.end) p.state = 'idle';
     } else if (p.state === 'jumpkick') {
       if (!p.hit) { const e = inFront(90)[0]; if (e) { p.hit = true; hitEnemy(e, 12, 'jumpkick'); } }
-    } else if (p.state === 'sweep') {
-      if (!p.hit && p.st > MOVE.sweep.hit) { p.hit = true; inFront(116).slice(0, 2).forEach((e) => hitEnemy(e, 8, 'sweep')); }
-      if (p.st > MOVE.sweep.end) p.state = 'idle';
     } else if (p.state === 'hurt' && p.st > 0.14) p.state = p.z > 0 ? 'jump' : 'idle';
     p.x = clamp(p.x, 30, W - 30);
   }
@@ -723,7 +716,7 @@ function init() {
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, up);
     b.addEventListener('contextmenu', (e) => e.preventDefault());
   }
-  const KEYS = { a: 'left', arrowleft: 'left', d: 'right', arrowright: 'right', w: 'jump', ' ': 'jump', arrowup: 'jump', j: 'kick', k: 'sweep', l: 'ult' };
+  const KEYS = { a: 'left', arrowleft: 'left', d: 'right', arrowright: 'right', w: 'jump', ' ': 'jump', arrowup: 'jump', j: 'kick', l: 'ult' };
   document.addEventListener('keydown', (e) => {
     if (!G || window.App.isPaused()) return;
     if (e.key === 'Escape') return setPaused(!G.paused);
